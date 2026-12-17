@@ -1,0 +1,2370 @@
+<!DOCTYPE html>
+<html lang="my" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TeeLab — CREATE YOUR TEE | စိတ်ကြိုက်တီရှပ်နှင့် Metal Poster စတူဒီယို</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Myanmar:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,700;0,800;1,800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-cosmos: #090d16;
+      --bg-elevated: #111827;
+      --surface-glass: rgba(15, 23, 42, 0.80);
+      --surface-card: rgba(19, 28, 46, 0.85);
+      --border-subtle: rgba(148, 163, 184, 0.16);
+      --accent-sky: #38bdf8;
+      --accent-blue: #0ea5e9;
+    }
+
+    body {
+      font-family: 'Noto Sans Myanmar', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-cosmos);
+      color: #f8fafc;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Noto Sans Myanmar', 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+
+    .font-mono-code {
+      font-family: 'JetBrains Mono', 'Noto Sans Myanmar', monospace;
+    }
+
+    /* Deep cosmic space ambient background */
+    .cosmos-ambient {
+      background:
+        radial-gradient(circle at 14% 14%, rgba(56, 189, 248, 0.16), transparent 42%),
+        radial-gradient(circle at 86% 20%, rgba(14, 165, 233, 0.13), transparent 46%),
+        radial-gradient(circle at 50% 86%, rgba(15, 23, 42, 0.96), transparent 60%),
+        linear-gradient(180deg, #090d16 0%, #0d1424 55%, #111827 100%);
+    }
+
+    /* Glassmorphism panels */
+    .glass-panel {
+      background: var(--surface-glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 20px 50px -15px rgba(0, 0, 0, 0.78), inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+    }
+
+    .glass-card {
+      background: var(--surface-card);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border-subtle);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(56, 189, 248, 0.48);
+      box-shadow: 0 18px 36px -12px rgba(56, 189, 248, 0.26);
+    }
+
+    /* 3D Lab Pass perspective & floating */
+    .id-stage {
+      perspective: 1200px;
+    }
+
+    .id-card-3d {
+      transform-style: preserve-3d;
+      transition: transform 0.16s ease-out;
+      will-change: transform;
+    }
+
+    .id-card-float {
+      animation: floatCard 6s ease-in-out infinite;
+    }
+
+    @keyframes floatCard {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+
+    /* Neon flask pulse & rising bubbles */
+    @keyframes neonPulse {
+      0%, 100% {
+        filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.55)) drop-shadow(0 0 24px rgba(14, 165, 233, 0.35));
+      }
+      50% {
+        filter: drop-shadow(0 0 18px rgba(56, 189, 248, 0.92)) drop-shadow(0 0 40px rgba(14, 165, 233, 0.62));
+      }
+    }
+
+    @keyframes riseBubble {
+      0% {
+        transform: translateY(6px) scale(0.7);
+        opacity: 0;
+      }
+      35% {
+        opacity: 0.95;
+      }
+      100% {
+        transform: translateY(-22px) scale(1.15);
+        opacity: 0;
+      }
+    }
+
+    .neon-flask-glow {
+      animation: neonPulse 2.4s ease-in-out infinite;
+    }
+
+    .bubble-rise-1 {
+      animation: riseBubble 2s ease-in-out infinite;
+    }
+
+    .bubble-rise-2 {
+      animation: riseBubble 2.4s ease-in-out 0.6s infinite;
+    }
+
+    .bubble-rise-3 {
+      animation: riseBubble 1.8s ease-in-out 1.1s infinite;
+    }
+
+    /* Glossy aluminum sheen for Metal Poster preview */
+    .metal-sheen {
+      background: linear-gradient(135deg, rgba(255,255,255,0.28) 0%, rgba(255,255,255,0.03) 45%, rgba(56,189,248,0.22) 100%);
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #090d16;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(71, 85, 105, 0.65);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(100, 116, 139, 0.9);
+    }
+
+    /* Toast notification animation */
+    @keyframes slideUpToast {
+      from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    .toast-enter {
+      animation: slideUpToast 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="cosmos-ambient min-h-screen antialiased selection:bg-[#38bdf8]/30 selection:text-sky-200">
+  <!-- Full-viewport Twinkling Starfield & Shooting Stars Canvas -->
+  <canvas id="starfieldCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+  <!-- Toggleable Glowing Neon Erlenmeyer Flask Intro Overlay -->
+  <div id="introOverlay" class="fixed inset-0 z-50 hidden items-center justify-center p-6 bg-[#090d16]/95 backdrop-blur-md transition-opacity duration-300" role="dialog" aria-modal="true" aria-label="TeeLab မိတ်ဆက်မျက်နှာပြင်">
+    <div class="max-w-md w-full rounded-3xl bg-[#111827] border border-[#38bdf8]/40 p-8 text-center shadow-[0_0_65px_-10px_rgba(56,189,248,0.48)] space-y-6 relative">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#38bdf8]/10 border border-[#38bdf8]/30 text-[#38bdf8] text-xs font-medium">
+        <span class="w-2 h-2 rounded-full bg-[#38bdf8] animate-ping"></span>
+        TEELAB စတူဒီယို မိတ်ဆက်
+      </div>
+
+      <!-- Glowing Neon TeeLab Emblem + Bubbling Flask -->
+      <div class="flex flex-col items-center justify-center py-2">
+        <svg viewBox="0 0 320 130" class="w-64 sm:w-72 h-auto neon-flask-glow" aria-label="TeeLab Glowing Flask Logo">
+          <defs>
+            <linearGradient id="neonCyanLiquid" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#38bdf8" />
+              <stop offset="100%" stop-color="#0ea5e9" />
+            </linearGradient>
+          </defs>
+          <text x="16" y="76" fill="#FFFFFF" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-style="italic" font-size="54" letter-spacing="-1.5">Tee</text>
+          <text x="116" y="76" fill="#38bdf8" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-style="italic" font-size="54" letter-spacing="-1.5">Lab</text>
+          <path d="M122 83 Q165 89 208 81" stroke="#38bdf8" stroke-width="3.5" stroke-linecap="round" fill="none" />
+
+          <g transform="translate(222, 16)">
+            <circle cx="48" cy="12" r="4.5" fill="#38bdf8" class="bubble-rise-1" />
+            <circle cx="58" cy="6" r="3" fill="#0ea5e9" class="bubble-rise-2" />
+            <circle cx="38" cy="8" r="2.5" fill="#7dd3fc" class="bubble-rise-3" />
+
+            <rect x="27" y="18" width="22" height="14" rx="3" fill="none" stroke="#FFFFFF" stroke-width="4.5" />
+            <line x1="23" y1="18" x2="51" y2="18" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" />
+
+            <path d="M27 32 L7 82 Q4 90 12 90 L62 90 Q70 90 67 82 L47 32 Z" fill="#090d16" stroke="#FFFFFF" stroke-width="4.5" stroke-linejoin="round" />
+            <path d="M18 58 L10 81 Q8 87 14 87 L60 87 Q66 87 64 81 L56 58 Q37 63 18 58 Z" fill="url(#neonCyanLiquid)" opacity="0.92" />
+            <circle cx="28" cy="74" r="3" fill="#090d16" opacity="0.55" />
+            <circle cx="44" cy="78" r="2" fill="#FFFFFF" opacity="0.85" />
+            <circle cx="36" cy="67" r="2.2" fill="#FFFFFF" opacity="0.7" />
+          </g>
+        </svg>
+
+        <div class="mt-3 flex items-center justify-center gap-3 w-full">
+          <span class="h-[1.5px] flex-1 max-w-[64px] bg-[#38bdf8]/70"></span>
+          <span class="text-xs sm:text-sm font-display font-extrabold italic tracking-[0.2em] text-white uppercase">
+            CREATE YOUR TEE
+          </span>
+          <span class="h-[1.5px] flex-1 max-w-[64px] bg-[#38bdf8]/70"></span>
+        </div>
+      </div>
+
+      <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+        အဖြူ (White) နှင့် အမဲ (Black) စိတ်ကြိုက်တီရှပ် (GSM 180 / GSM 240) နှင့် Metal Poster (A4 / A3) များကို ၁ ထည်မှစပြီး ၁၀၀+ ထည်အထိ မှာယူနိုင်ပါပြီ။
+      </p>
+
+      <div class="flex items-center justify-center gap-3 pt-1">
+        <button type="button" onclick="dismissIntroOverlay()" class="px-6 py-2.5 rounded-xl bg-[#38bdf8] hover:bg-sky-300 text-[#090d16] font-bold text-xs sm:text-sm shadow-lg shadow-[#38bdf8]/30 transition-all active:scale-95">
+          TeeLab စတူဒီယိုသို့ ဝင်ရောက်မည်
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Toast Notification (No alert() or confirm()) -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm pointer-events-none"></div>
+
+  <!-- Top Centered Floating Pill Navigation (English Labels for Clean Mobile Layout) -->
+  <header class="fixed top-4 left-0 right-0 z-40 px-3 flex justify-center pointer-events-none">
+    <nav aria-label="Primary Navigation" class="pointer-events-auto glass-panel rounded-full px-2 py-1.5 flex items-center gap-1 sm:gap-2 shadow-2xl overflow-x-auto max-w-full">
+      <a href="#home" data-nav="home" class="nav-link px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-white bg-[#38bdf8]/25 border border-[#38bdf8]/45 whitespace-nowrap transition-all">
+        Home
+      </a>
+      <a href="#studio" data-nav="studio" class="nav-link px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-slate-300 hover:text-white hover:bg-white/5 border border-transparent whitespace-nowrap transition-all">
+        Studio
+      </a>
+      <a href="#mockupStudio" data-nav="mockupStudio" class="nav-link px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-slate-300 hover:text-white hover:bg-white/5 border border-transparent whitespace-nowrap transition-all">
+        Upload
+      </a>
+      <a href="#catalog" data-nav="catalog" class="nav-link px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-slate-300 hover:text-white hover:bg-white/5 border border-transparent whitespace-nowrap transition-all">
+        Shop
+      </a>
+      <a href="#contact" data-nav="contact" class="nav-link px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-slate-300 hover:text-white hover:bg-white/5 border border-transparent whitespace-nowrap transition-all">
+        Contact
+      </a>
+    </nav>
+  </header>
+
+  <!-- Main Page Content -->
+  <main class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 sm:pt-32 pb-20 space-y-24 sm:space-y-32">
+
+    <!-- ================= HERO SECTION ================= -->
+    <section id="home" class="scroll-mt-28 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+      <!-- Left Column: Brand Lockup, Pricing Summary, CTAs -->
+      <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#38bdf8]/10 border border-[#38bdf8]/30 text-[#38bdf8] text-xs font-medium">
+          <span class="w-2 h-2 rounded-full bg-[#38bdf8] animate-pulse"></span>
+          အဖြူနှင့် အမဲ တီရှပ်များ • Metal Poster (A4 / A3)
+        </div>
+
+        <!-- TeeLab Logo + Framed Tagline ("— CREATE YOUR TEE —") -->
+        <div class="space-y-3">
+          <div class="flex items-center justify-center lg:justify-start gap-3">
+            <h1 class="text-5xl sm:text-6xl xl:text-7xl font-extrabold italic tracking-tight leading-none select-none">
+              <span class="text-white">Tee</span><span class="text-[#38bdf8]">Lab</span>
+            </h1>
+            <!-- Inline Bubbling Erlenmeyer Flask Emblem -->
+            <svg viewBox="0 0 76 92" class="w-12 h-14 sm:w-14 sm:h-16 shrink-0 neon-flask-glow" aria-hidden="true">
+              <circle cx="52" cy="10" r="4" fill="#38bdf8" class="bubble-rise-1" />
+              <circle cx="62" cy="6" r="2.8" fill="#0ea5e9" class="bubble-rise-2" />
+              <circle cx="43" cy="8" r="2.3" fill="#7dd3fc" class="bubble-rise-3" />
+              <rect x="27" y="16" width="22" height="13" rx="3" fill="none" stroke="#FFFFFF" stroke-width="4.2" />
+              <line x1="23" y1="16" x2="51" y2="16" stroke="#FFFFFF" stroke-width="4.8" stroke-linecap="round" />
+              <path d="M27 29 L7 78 Q4 86 12 86 L62 86 Q70 86 67 78 L47 29 Z" fill="#090d16" stroke="#FFFFFF" stroke-width="4.2" stroke-linejoin="round" />
+              <path d="M18 55 L10 77 Q8 83 14 83 L60 83 Q66 83 64 77 L56 55 Q37 60 18 55 Z" fill="#38bdf8" />
+              <circle cx="28" cy="70" r="3" fill="#090d16" opacity="0.55" />
+              <circle cx="45" cy="74" r="2.2" fill="#FFFFFF" opacity="0.85" />
+              <circle cx="36" cy="64" r="2" fill="#FFFFFF" opacity="0.7" />
+            </svg>
+          </div>
+
+          <div class="flex items-center justify-center lg:justify-start gap-3">
+            <span class="h-[2px] w-10 sm:w-12 bg-[#38bdf8] rounded-full"></span>
+            <p class="text-sm sm:text-base font-display font-extrabold italic tracking-[0.18em] text-white uppercase">
+              CREATE YOUR TEE
+            </p>
+            <span class="h-[2px] w-10 sm:w-12 bg-[#38bdf8] rounded-full"></span>
+          </div>
+        </div>
+
+        <p class="text-slate-300/95 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0">
+          ကိုယ်ပိုင်ဒီဇိုင်း စိတ်ကြိုက်တီရှပ်များကို <strong class="text-white">အဖြူ (White)</strong> နှင့် <strong class="text-white">အမဲ (Black)</strong> နှစ်ရောင်ဖြင့် <strong class="text-[#38bdf8]">GSM 180</strong> နှင့် <strong class="text-[#38bdf8]">GSM 240</strong> အသားနှစ်မျိုး ရွေးချယ်နိုင်ပါသည်။ ထို့ပြင် <strong class="text-[#38bdf8]">Metal Poster (A4 / A3)</strong> နှင့် <strong class="text-[#38bdf8]">DTF Sticker</strong> များကိုလည်း မှာယူနိုင်ပါသည်။
+          <span class="block mt-2 text-sm sm:text-base text-sky-200">
+            • <strong>၁၀ ထည်အထက်:</strong> GSM 180 (17,000 MMK) • GSM 240 (22,000 MMK)<br class="hidden sm:inline" />
+            • <strong>၃၀ ထည်အထက်:</strong> GSM 180 (15,000 MMK) • GSM 240 (19,000 MMK)
+          </span>
+        </p>
+
+        <!-- Quick Price Cards -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-1 text-left">
+          <div class="rounded-2xl bg-[#111827]/90 border border-slate-800 p-3">
+            <div class="text-[11px] text-slate-400">တီရှပ် GSM 180 (၁-၉ ထည်)</div>
+            <div class="text-sm sm:text-base font-bold text-white mt-0.5">19,000 MMK</div>
+            <div class="text-[10px] text-emerald-300 mt-0.5">10+: 17,000 | 30+: 15,000</div>
+          </div>
+          <div class="rounded-2xl bg-[#111827]/90 border border-[#38bdf8]/35 p-3">
+            <div class="text-[11px] text-[#38bdf8]">တီရှပ် GSM 240 (၁-၉ ထည်)</div>
+            <div class="text-sm sm:text-base font-bold text-white mt-0.5">24,000 MMK</div>
+            <div class="text-[10px] text-emerald-300 mt-0.5">10+: 22,000 | 30+: 19,000</div>
+          </div>
+          <div class="rounded-2xl bg-[#111827]/90 border border-slate-800 p-3">
+            <div class="text-[11px] text-slate-400">Metal Poster A4 / A3</div>
+            <div class="text-sm sm:text-base font-bold text-white mt-0.5">20k / 40k MMK</div>
+          </div>
+          <div class="rounded-2xl bg-[#111827]/90 border border-slate-800 p-3">
+            <div class="text-[11px] text-slate-400">DTF Sticker</div>
+            <div class="text-sm sm:text-base font-bold text-[#38bdf8] mt-0.5">စိတ်ကြိုက်ပုံနှိပ်</div>
+          </div>
+        </div>
+
+        <!-- CTA Buttons -->
+        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-1">
+          <a href="#mockupStudio" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-[#38bdf8] to-[#0ea5e9] hover:from-sky-300 hover:to-[#38bdf8] text-[#090d16] font-bold text-sm shadow-lg shadow-[#38bdf8]/25 transition-all active:scale-[0.98]">
+            <span>T-Shirt ပုံတင်ရန်</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </a>
+          <a href="#metalPosterStudio" class="inline-flex items-center gap-2 px-4 py-3 rounded-xl glass-panel hover:bg-white/10 text-slate-100 font-semibold text-sm transition-all active:scale-[0.98]">
+            <span>Metal Poster</span>
+          </a>
+          <a href="#dtfStickerStudio" class="inline-flex items-center gap-2 px-4 py-3 rounded-xl glass-panel hover:bg-[#38bdf8]/15 border-[#38bdf8]/35 text-[#38bdf8] font-semibold text-sm transition-all active:scale-[0.98]">
+            <span>DTF Sticker</span>
+          </a>
+          <button type="button" onclick="openIntroOverlay()" class="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-[#111827]/90 hover:bg-slate-800 border border-[#38bdf8]/35 text-[#38bdf8] text-xs font-semibold transition-all active:scale-[0.98]">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M8 5v14l11-7z" />
+            </svg>
+            <span>မိတ်ဆက်</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Right Column: Interactive Floating / Tiltable 3D TeeLab Lab Pass Card -->
+      <div class="lg:col-span-5 flex flex-col items-center">
+        <div class="id-card-float w-full max-w-[355px]">
+          <div id="heroIdStage" class="id-stage">
+            <div id="heroIdCard" class="id-card-3d relative rounded-3xl p-5 glass-panel border border-[#38bdf8]/40 shadow-[0_25px_70px_-15px_rgba(56,189,248,0.34)] overflow-hidden select-none cursor-grab active:cursor-grabbing">
+              <div id="heroCardGlare" class="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-200 rounded-3xl" style="background: radial-gradient(circle at 50% 50%, rgba(56,189,248,0.28), transparent 60%);"></div>
+
+              <!-- Lanyard Clip -->
+              <div class="flex flex-col items-center mb-4">
+                <div class="w-14 h-2.5 rounded-full bg-slate-800 border border-slate-600/60 shadow-inner mb-1"></div>
+                <div class="w-3.5 h-3.5 rounded-full border-2 border-[#38bdf8]/80 bg-[#090d16]"></div>
+              </div>
+
+              <!-- Card Header -->
+              <div class="flex items-center justify-between text-[11px] text-slate-300 border-b border-slate-700/60 pb-3 mb-4">
+                <span class="flex items-center gap-1.5 text-[#38bdf8] font-semibold">
+                  <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                  TEELAB LAB PASS
+                </span>
+                <span class="font-mono-code">GSM 180 / 240</span>
+              </div>
+
+              <!-- TeeLab Logo & Flask Emblem Showcase -->
+              <div class="relative rounded-2xl bg-gradient-to-br from-[#38bdf8]/20 via-[#111827]/90 to-[#090d16] border border-[#38bdf8]/25 p-5 flex flex-col items-center mb-4">
+                <div class="w-24 h-24 rounded-2xl bg-gradient-to-tr from-[#38bdf8] via-[#0ea5e9] to-sky-300 p-[2px] shadow-lg shadow-[#38bdf8]/25">
+                  <div class="w-full h-full rounded-[14px] bg-[#090d16] flex flex-col items-center justify-center relative overflow-hidden">
+                    <svg viewBox="0 0 80 84" class="w-14 h-14">
+                      <circle cx="56" cy="11" r="3.5" fill="#38bdf8" />
+                      <circle cx="65" cy="7" r="2.3" fill="#0ea5e9" />
+                      <rect x="29" y="16" width="22" height="12" rx="3" fill="none" stroke="#FFFFFF" stroke-width="4" />
+                      <path d="M29 28 L10 72 Q8 79 15 79 L65 79 Q72 79 70 72 L51 28 Z" fill="#090d16" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" />
+                      <path d="M20 52 L13 72 Q11 76 16 76 L64 76 Q69 76 67 72 L60 52 Q40 57 20 52 Z" fill="#38bdf8" />
+                    </svg>
+                  </div>
+                </div>
+
+                <h2 class="mt-3 text-xl font-extrabold italic text-white tracking-tight">
+                  Tee<span class="text-[#38bdf8]">Lab</span>
+                </h2>
+                <p class="text-[11px] font-mono-code font-semibold tracking-[0.16em] text-[#38bdf8] uppercase mt-0.5">
+                  CREATE YOUR TEE
+                </p>
+                <p class="text-xs text-slate-200 mt-2 text-center">
+                  ၁ ထည်မှ ၁၀၀+ ထည်အထိ စိတ်ကြိုက်ပုံနှိပ်သည်
+                </p>
+              </div>
+
+              <!-- Spec & Wholesale Footer -->
+              <div class="flex items-center justify-between gap-3 pt-1">
+                <div class="space-y-0.5">
+                  <p class="text-[10px] text-slate-400">အကျီအရောင် &amp; Poster</p>
+                  <p class="text-xs font-semibold text-slate-200">အဖြူ / အမဲ • A4 / A3</p>
+                </div>
+                <span class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-[#38bdf8]/15 text-[#38bdf8] border border-[#38bdf8]/30">
+                  ၁၀ ထည်+ လက်ကား
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="mt-3 text-xs text-slate-400">
+          ကတ်ကို ထိပြီး 3D စောင်းကြည့်နိုင်ပါသည်
+        </p>
+      </div>
+    </section>
+
+    <!-- ================= STUDIO INFO SECTION ================= -->
+    <section id="studio" class="scroll-mt-28 space-y-6">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-[#090d16]/80 border border-slate-800 rounded-2xl p-3">
+            <div>
+              <div class="flex justify-between text-[11px] text-slate-300 mb-1">
+                <span>ပုံအရွယ်အစား (Scale)</span>
+                <span id="designScaleLabel" class="font-mono-code text-[#38bdf8]">100%</span>
+              </div>
+              <input id="designScaleInput" type="range" min="50" max="150" value="100" oninput="updateTeeDesignTransform()" class="w-full accent-[#38bdf8] cursor-pointer" />
+            </div>
+            <div>
+              <div class="flex justify-between text-[11px] text-slate-300 mb-1">
+                <span>အပေါ်/အောက် နေရာချိန်ညှိရန်</span>
+                <span id="designOffsetYLabel" class="font-mono-code text-[#38bdf8]">0px</span>
+              </div>
+              <input id="designOffsetYInput" type="range" min="-30" max="30" value="0" oninput="updateTeeDesignTransform()" class="w-full accent-[#38bdf8] cursor-pointer" />
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between text-xs text-slate-400">
+            <span>PNG, JPG, WEBP ပုံဖိုင်များ တင်နိုင်ပါသည်</span>
+            <span id="uploadedFileNameLabel" class="font-mono-code text-[#38bdf8] truncate max-w-[180px]">ပုံမရွေးရသေးပါ</span>
+          </div>
+        </div>
+
+        <!-- Right: T-Shirt Upload & Order Configurator (6 cols) -->
+        <div class="lg:col-span-6 glass-panel rounded-3xl p-6 sm:p-8 flex flex-col justify-between space-y-5">
+          <div class="space-y-4">
+            <!-- File Picker Area -->
+            <div>
+              <label for="designFileInput" class="block text-xs font-semibold text-slate-300 mb-2">၁။ T-Shirt ပုံဖိုင် ရွေးချယ်တင်ပါ (Drag &amp; Drop သို့မဟုတ် နှိပ်၍ရွေးပါ)</label>
+              <label id="dropZoneArea" for="designFileInput" class="flex flex-col items-center justify-center gap-2 w-full px-4 py-4 rounded-2xl border-2 border-dashed border-[#38bdf8]/45 bg-[#38bdf8]/10 hover:bg-[#38bdf8]/15 text-sky-100 cursor-pointer transition text-center">
+                <svg class="w-6 h-6 text-[#38bdf8] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+                </svg>
+                <span class="text-xs sm:text-sm font-semibold">ဖုန်း / ကွန်ပျူတာထဲမှ T-Shirt ပုံ ရွေးတင်ရန် နှိပ်ပါ</span>
+              </label>
+              <input id="designFileInput" type="file" accept="image/*" onchange="handleTeeFileUpload(event)" class="hidden" />
+            </div>
+
+            <!-- T-Shirt Color (Black/White ONLY) & GSM (180/240) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1.5">အကျီအရောင် (အဖြူ / အမဲ)</label>
+                <div class="grid grid-cols-2 gap-2">
+                  <button type="button" id="studioColorBlackBtn" onclick="setStudioTeeColor('black')" class="py-2 px-3 rounded-xl text-xs font-bold bg-slate-900 text-white border-2 border-[#38bdf8] flex items-center justify-center gap-1.5">
+                    <span class="w-3 h-3 rounded-full bg-black border border-slate-500"></span>
+                    <span>အမဲ (Black)</span>
+                  </button>
+                  <button type="button" id="studioColorWhiteBtn" onclick="setStudioTeeColor('white')" class="py-2 px-3 rounded-xl text-xs font-semibold bg-[#090d16]/80 text-slate-300 border border-slate-700 flex items-center justify-center gap-1.5">
+                    <span class="w-3 h-3 rounded-full bg-white border border-slate-400"></span>
+                    <span>အဖြူ (White)</span>
+              <!-- Print Area Overlay on Chest -->
+              <div id="teePrintAreaBox" class="absolute top-[24%] left-1/2 -translate-x-1/2 w-32 sm:w-36 h-40 sm:h-44 rounded-lg border border-dashed border-[#38bdf8]/55 flex flex-col items-center justify-center overflow-hidden p-1.5">
+                <img id="uploadedTeeImage" src="" alt="Uploaded T-Shirt Design" style="transform: scale(1) translateY(0px);" class="hidden w-full h-full object-contain rounded transition-transform duration-150" />
+                <div id="uploadedTeePlaceholder" class="text-center space-y-1 pointer-events-none flex flex-col items-center justify-center">
+                  <!-- Default Sample Graphic Preview for T-Shirt -->
+                  <svg viewBox="0 0 96 96" class="w-16 h-16 sm:w-20 sm:h-20 drop-shadow-[0_4px_12px_rgba(56,189,248,0.45)]" aria-label="Default T-Shirt Sample Graphic">
+                    <circle cx="48" cy="48" r="36" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="6 4" />
+                    <polygon points="48,18 56,38 78,40 61,54 66,76 48,64 30,76 35,54 18,40 40,38" fill="#38bdf8" fill-opacity="0.22" stroke="#38bdf8" stroke-width="2.5" stroke-linejoin="round" />
+                    <circle cx="48" cy="48" r="7" fill="#ffffff" />
+                  </svg>
+                  <p class="text-[9px] font-semibold text-[#38bdf8] leading-tight bg-[#090d16]/80 px-1.5 py-0.5 rounded">နမူနာပုံ • ပုံတင်နိုင်သည်</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Quantity (1 to 100+) & Wholesale Indicator -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-end">
+              <div>
+                <label for="studioQtyInput" class="block text-xs font-semibold text-slate-300 mb-1.5">အရေအတွက် (၁ ထည် မှ ၁၀၀+ ထည်ထိ)</label>
+                <input id="studioQtyInput" type="number" min="1" max="1000" value="1" oninput="updateTeeStudioSummary()" class="w-full px-3.5 py-2 rounded-xl bg-[#090d16]/90 border border-slate-700 text-white text-sm font-mono-code focus:outline-none focus:border-[#38bdf8]" />
+              </div>
+
+              <div class="rounded-xl bg-[#090d16]/85 border border-slate-800 px-3.5 py-2 flex items-center justify-between gap-2">
+                <div>
+                  <div class="text-[11px] text-slate-400">ခန့်မှန်းကျသင့်ငွေ</div>
+                  <div id="studioTotalEstimate" class="text-base font-extrabold text-[#38bdf8] font-mono-code">19,000 MMK</div>
+                </div>
+                <span id="studioWholesaleBadge" class="hidden px-2 py-1 rounded-lg text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/35 text-right leading-tight">
+                  အထည် ၁၀ ထည်ကစပြီး လက်ကားဈေး ရရှိပါသည်
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <button type="button" onclick="sendTeeConfigToOrder()" class="w-full py-3 px-5 rounded-xl bg-gradient-to-r from-[#38bdf8] to-[#0ea5e9] hover:from-sky-300 hover:to-[#38bdf8] text-[#090d16] font-bold text-sm shadow-lg shadow-[#38bdf8]/25 transition-all active:scale-[0.99]">
+            T-Shirt ဒီဇိုင်းကို အော်ဒါဖောင်ထဲ ထည့်မည်
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= DEDICATED METAL POSTER UPLOAD STUDIO (A4 / A3) ================= -->
+    <section id="metalPosterStudio" class="scroll-mt-28 space-y-6">
+      <div>
+        <p class="text-xs font-mono-code uppercase tracking-widest text-[#38bdf8] mb-1">02B // METAL POSTER STUDIO</p>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Metal Poster ပုံတင်ရန်နှင့် စမ်းသပ်ရန် (A4 / A3)</h2>
+        <p class="text-sm text-slate-300 mt-1.5">
+          A4 Size (20,000 MMK) နှင့် A3 Size (40,000 MMK) Metal Poster ပုံများကို တင်ပြီး နမူနာကြည့်ရှုကာ အော်ဒါစာရင်းထဲ ထည့်သွင်းနိုင်ပါသည်။
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <!-- Left: Dedicated Metal Poster Preview (6 cols) -->
+        <div class="lg:col-span-6 glass-panel rounded-3xl p-6 flex flex-col justify-between space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <span id="posterPreviewBadge" class="px-3 py-1 rounded-full text-xs font-semibold bg-[#38bdf8]/15 text-[#38bdf8] border border-[#38bdf8]/30">
+              Metal Poster နမူနာ (A4 Size • 20,000 MMK)
+            </span>
+            <button type="button" onclick="clearPosterUpload()" class="text-xs text-slate-400 hover:text-white underline transition">
+              ပုံပြန်ဖျက်မည်
+            </button>
+          </div>
+
+          <div class="relative w-full h-76 sm:h-84 rounded-2xl bg-[#060911] border border-slate-800 flex items-center justify-center overflow-hidden p-4">
+            <div id="posterFrameBox" class="relative w-48 sm:w-52 h-64 sm:h-72 rounded-xl border-2 border-sky-300/75 bg-slate-900 shadow-[0_20px_45px_rgba(56,189,248,0.34)] overflow-hidden flex items-center justify-center transition-all duration-300">
+              <div class="metal-sheen absolute inset-0 pointer-events-none z-10"></div>
+              <img id="uploadedPosterImage" src="" alt="Metal Poster ပေါ်တွင် တင်ထားသောပုံ" style="transform: scale(1);" class="hidden w-full h-full object-cover transition-transform duration-150" />
+              <div id="uploadedPosterPlaceholder" class="text-center p-3 space-y-2 z-0 flex flex-col items-center justify-center w-full h-full bg-gradient-to-b from-sky-950/90 via-slate-900 to-[#090d16]">
+                <!-- Default Sample Artwork Preview for Metal Poster -->
+                <svg viewBox="0 0 120 140" class="w-24 h-28 sm:w-28 sm:h-32" aria-label="Default Metal Poster Sample Artwork">
+                  <defs>
+                    <linearGradient id="posterSunGrad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#7dd3fc" />
+                      <stop offset="100%" stop-color="#0284c7" />
+                    </linearGradient>
+                  </defs>
+                  <rect x="6" y="6" width="108" height="128" rx="8" fill="none" stroke="#38bdf8" stroke-width="1.5" stroke-opacity="0.5" />
+                  <circle cx="60" cy="54" r="24" fill="url(#posterSunGrad)" />
+                  <path d="M16 106 L46 68 L72 96 L88 76 L104 106 Z" fill="#38bdf8" fill-opacity="0.35" stroke="#7dd3fc" stroke-width="2" stroke-linejoin="round" />
+                  <text x="60" y="123" text-anchor="middle" fill="#ffffff" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="11" letter-spacing="1.5">TEELAB METAL</text>
+                </svg>
+                <span class="px-2 py-0.5 rounded bg-[#38bdf8]/20 text-[#38bdf8] text-[9px] font-mono-code">SAMPLE • A4 / A3</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between text-xs text-slate-400">
+            <span>High-Gloss Metallic Print Preview</span>
+            <span id="posterFileNameLabel" class="font-mono-code text-[#38bdf8] truncate max-w-[190px]">ပုံမရွေးရသေးပါ</span>
+          </div>
+        </div>
+
+        <!-- Right: Dedicated Metal Poster Upload Controls (6 cols) -->
+        <div class="lg:col-span-6 glass-panel rounded-3xl p-6 sm:p-8 flex flex-col justify-between space-y-5">
+          <div class="space-y-4">
+            <div>
+              <label for="posterFileInput" class="block text-xs font-semibold text-slate-300 mb-2">၁။ Metal Poster ပုံဖိုင် ရွေးတင်ပါ</label>
+              <label for="posterFileInput" class="flex flex-col items-center justify-center gap-2 w-full px-4 py-4 rounded-2xl border-2 border-dashed border-[#38bdf8]/45 bg-[#38bdf8]/10 hover:bg-[#38bdf8]/15 text-sky-100 cursor-pointer transition text-center">
+                <svg class="w-6 h-6 text-[#38bdf8] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+                </svg>
+                <span class="text-xs sm:text-sm font-semibold">Metal Poster ပုံဖိုင် ရွေးချယ်ရန် နှိပ်ပါ</span>
+              </label>
+              <input id="posterFileInput" type="file" accept="image/*" onchange="handlePosterFileUpload(event)" class="hidden" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-2">၂။ Size ရွေးချယ်ပါ (A4 / A3)</label>
+              <div class="grid grid-cols-2 gap-2.5">
+                <button type="button" id="dedicatedPosterA4Btn" onclick="setDedicatedPosterSize('A4')" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold bg-[#38bdf8] text-[#090d16] transition">
+                  A4 Size — 20,000 MMK
+                </button>
+                <button type="button" id="dedicatedPosterA3Btn" onclick="setDedicatedPosterSize('A3')" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold bg-[#090d16]/80 text-slate-300 border border-slate-700 transition">
+                  A3 Size — 40,000 MMK
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-end">
+              <div>
+                <label for="posterQtyInput" class="block text-xs font-semibold text-slate-300 mb-1.5">အရေအတွက် (ချပ်)</label>
+                <input id="posterQtyInput" type="number" min="1" max="500" value="1" oninput="updatePosterStudioSummary()" class="w-full px-3.5 py-2 rounded-xl bg-[#090d16]/90 border border-slate-700 text-white text-sm font-mono-code focus:outline-none focus:border-[#38bdf8]" />
+              </div>
+
+              <div class="rounded-xl bg-[#090d16]/85 border border-slate-800 px-3.5 py-2">
+                <div class="text-[11px] text-slate-400">ခန့်မှန်းကျသင့်ငွေ</div>
+                <div id="posterTotalEstimate" class="text-base font-extrabold text-[#38bdf8] font-mono-code">20,000 MMK</div>
+              </div>
+            </div>
+          </div>
+
+          <button type="button" onclick="sendPosterConfigToOrder()" class="w-full py-3 px-5 rounded-xl bg-gradient-to-r from-[#38bdf8] to-[#0ea5e9] hover:from-sky-300 hover:to-[#38bdf8] text-[#090d16] font-bold text-sm shadow-lg shadow-[#38bdf8]/25 transition-all active:scale-[0.99]">
+            Metal Poster ကို အော်ဒါဖောင်ထဲ ထည့်မည်
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= DEDICATED DTF STICKER UPLOAD & PREVIEW STUDIO ================= -->
+    <section id="dtfStickerStudio" class="scroll-mt-28 space-y-6">
+      <div>
+        <p class="text-xs font-mono-code uppercase tracking-widest text-[#38bdf8] mb-1">02C // DTF STICKER STUDIO</p>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">DTF Sticker ပုံများ တင်ရန်နှင့် စမ်းသပ်ရန် နေရာ</h2>
+        <p class="text-sm text-slate-300 mt-1.5">
+          DTF Sticker ဒီဇိုင်းပုံများကို တင်ပြီး <strong class="text-white">White / Black / Sheet</strong> နမူနာပေါ်တွင် Scale ချိန်ညှိကြည့်ရှုကာ အော်ဒါစာရင်းထဲသို့ တိုက်ရိုက်ထည့်သွင်းနိုင်ပါသည်။
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <!-- Left: Dedicated DTF Sticker Preview Stage (6 cols) -->
+        <div class="lg:col-span-6 glass-panel rounded-3xl p-6 flex flex-col justify-between space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <span id="dtfPreviewBadge" class="px-3 py-1 rounded-full text-xs font-semibold bg-[#38bdf8]/15 text-[#38bdf8] border border-[#38bdf8]/30">
+              DTF Sticker နမူနာ (White Backing)
+            </span>
+            <button type="button" onclick="clearDtfStickerUpload()" class="text-xs text-slate-400 hover:text-white underline transition">
+              ပုံပြန်ဖျက်မည်
+            </button>
+          </div>
+
+          <!-- DTF Sticker Visual Stage -->
+          <div id="dtfStageBox" class="relative w-full h-76 sm:h-84 rounded-2xl bg-[#111827] border border-slate-800 flex items-center justify-center overflow-hidden p-5 transition-colors duration-300">
+            <!-- Sheet Grid Guide when 'sheet' preview is active -->
+            <div id="dtfSheetGridOverlay" class="hidden absolute inset-0 opacity-20 pointer-events-none" style="background-image: linear-gradient(to right, rgba(56,189,248,0.45) 1px, transparent 1px), linear-gradient(to bottom, rgba(56,189,248,0.45) 1px, transparent 1px); background-size: 24px 24px;"></div>
+
+            <div id="dtfStickerCard" class="relative w-44 h-44 sm:w-52 sm:h-52 rounded-2xl bg-white border-2 border-dashed border-[#38bdf8]/70 shadow-2xl flex items-center justify-center p-3 overflow-hidden transition-colors duration-300">
+              <img id="uploadedDtfImage" src="" alt="DTF Sticker ပုံနမူနာ" style="transform: scale(1);" class="hidden w-full h-full object-contain transition-transform duration-150" />
+              <div id="uploadedDtfPlaceholder" class="text-center space-y-1.5 pointer-events-none flex flex-col items-center justify-center">
+                <!-- Default Sample Sticker Graphic Preview for DTF Sticker -->
+                <svg viewBox="0 0 100 100" class="w-20 h-20 sm:w-24 sm:h-24" aria-label="Default DTF Sticker Sample Graphic">
+                  <circle cx="50" cy="50" r="36" fill="#0ea5e9" fill-opacity="0.14" stroke="#0284c7" stroke-width="3" />
+                  <path d="M32 52 L45 65 L70 36" fill="none" stroke="#0284c7" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+                  <circle cx="74" cy="26" r="6" fill="#38bdf8" />
+                </svg>
+                <p class="text-[10px] font-bold text-slate-800 leading-tight">DTF Sticker နမူနာ</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Scale Slider for DTF Sticker -->
+          <div class="bg-[#090d16]/80 border border-slate-800 rounded-2xl p-3">
+            <div class="flex justify-between text-[11px] text-slate-300 mb-1">
+              <span>DTF Sticker ပုံအရွယ်အစား (Scale)</span>
+              <span id="dtfScaleLabel" class="font-mono-code text-[#38bdf8]">100%</span>
+            </div>
+            <input id="dtfScaleInput" type="range" min="50" max="150" value="100" oninput="updateDtfScale()" class="w-full accent-[#38bdf8] cursor-pointer" />
+          </div>
+
+          <div class="flex items-center justify-between text-xs text-slate-400">
+            <span>PNG / Transparent / Artwork ပုံများ တင်နိုင်ပါသည်</span>
+            <span id="dtfFileNameLabel" class="font-mono-code text-[#38bdf8] truncate max-w-[190px]">ပုံမရွေးရသေးပါ</span>
+          </div>
+        </div>
+
+        <!-- Right: Dedicated DTF Sticker Controls (6 cols) -->
+        <div class="lg:col-span-6 glass-panel rounded-3xl p-6 sm:p-8 flex flex-col justify-between space-y-5">
+          <div class="space-y-4">
+            <div>
+              <label for="dtfFileInput" class="block text-xs font-semibold text-slate-300 mb-2">၁။ DTF Sticker ပုံဖိုင် ရွေးတင်ပါ</label>
+              <label for="dtfFileInput" class="flex flex-col items-center justify-center gap-2 w-full px-4 py-4 rounded-2xl border-2 border-dashed border-[#38bdf8]/45 bg-[#38bdf8]/10 hover:bg-[#38bdf8]/15 text-sky-100 cursor-pointer transition text-center">
+                <svg class="w-6 h-6 text-[#38bdf8] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+                </svg>
+                <span class="text-xs sm:text-sm font-semibold">DTF Sticker ပုံဖိုင် ရွေးတင်ရန် နှိပ်ပါ</span>
+              </label>
+              <input id="dtfFileInput" type="file" accept="image/*" onchange="handleDtfFileUpload(event)" class="hidden" />
+            </div>
+
+            <!-- Toggle Sticker Preview Mode: White / Black / Sheet -->
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-2">၂။ နမူနာ နောက်ခံပြောင်းကြည့်ရန် (White / Black / Sheet)</label>
+              <div class="grid grid-cols-3 gap-2">
+                <button type="button" id="dtfModeWhiteBtn" onclick="setDtfPreviewMode('white')" class="py-2 px-2.5 rounded-xl text-xs font-bold bg-[#38bdf8] text-[#090d16] transition">
+                  White
+                </button>
+                <button type="button" id="dtfModeBlackBtn" onclick="setDtfPreviewMode('black')" class="py-2 px-2.5 rounded-xl text-xs font-semibold bg-[#090d16]/80 text-slate-300 border border-slate-700 transition">
+                  Black
+                </button>
+                <button type="button" id="dtfModeSheetBtn" onclick="setDtfPreviewMode('sheet')" class="py-2 px-2.5 rounded-xl text-xs font-semibold bg-[#090d16]/80 text-slate-300 border border-slate-700 transition">
+                  Sheet Preview
+                </button>
+              </div>
+            </div>
+
+            <!-- Quantity & Note for DTF Sticker -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="dtfQtyInput" class="block text-xs font-semibold text-slate-300 mb-1.5">အရေအတွက် (ခု / Sheet)</label>
+                <input id="dtfQtyInput" type="number" min="1" max="1000" value="1" oninput="updateDtfSummary()" class="w-full px-3.5 py-2 rounded-xl bg-[#090d16]/90 border border-slate-700 text-white text-sm font-mono-code focus:outline-none focus:border-[#38bdf8]" />
+              </div>
+              <div>
+                <label for="dtfSizeNoteInput" class="block text-xs font-semibold text-slate-300 mb-1.5">Size / မှတ်ချက်</label>
+                <input id="dtfSizeNoteInput" type="text" placeholder="ဥပမာ - 4 inch / A4 Sheet" class="w-full px-3.5 py-2 rounded-xl bg-[#090d16]/90 border border-slate-700 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-[#38bdf8]" />
+              </div>
+            </div>
+          </div>
+
+          <button type="button" onclick="sendDtfConfigToOrder()" class="w-full py-3 px-5 rounded-xl bg-gradient-to-r from-[#38bdf8] to-[#0ea5e9] hover:from-sky-300 hover:to-[#38bdf8] text-[#090d16] font-bold text-sm shadow-lg shadow-[#38bdf8]/25 transition-all active:scale-[0.99]">
+            DTF Sticker ကို အော်ဒါဖောင်ထဲ ထည့်မည်
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PRODUCT CATALOG SECTION ================= -->
+    <section id="catalog" class="scroll-mt-28 space-y-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-5">
+        <div>
+          <p class="text-xs font-mono-code uppercase tracking-widest text-[#38bdf8] mb-1">03 // TEELAB SHOP</p>
+          <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">ထုတ်ကုန်များနှင့် ဈေးနှုန်းများ</h2>
+        </div>
+
+        <!-- Tab Switcher: အားလုံး / T-Shirts / Metal Posters / DTF Stickers -->
+        <div role="tablist" aria-label="ထုတ်ကုန်အမျိုးအစားများ" class="inline-flex flex-wrap items-center gap-1.5 p-1.5 rounded-2xl glass-panel">
+          <button type="button" role="tab" aria-selected="true" data-tab="all" onclick="switchCatalogTab('all')" class="catalog-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[#38bdf8] text-[#090d16] shadow transition-all">
+            အားလုံး
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-tab="tshirts" onclick="switchCatalogTab('tshirts')" class="catalog-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition-all">
+            T-Shirts
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-tab="metalposters" onclick="switchCatalogTab('metalposters')" class="catalog-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition-all">
+            Metal Posters
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-tab="dtfstickers" onclick="switchCatalogTab('dtfstickers')" class="catalog-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition-all">
+            DTF Stickers
+          </button>
+        </div>
+      </div>
+
+      <!-- Wholesale Notice Banner -->
+      <div class="rounded-2xl bg-[#38bdf8]/10 border border-[#38bdf8]/30 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs sm:text-sm text-sky-100">
+        <span>✨ <strong>လက်ကားဈေး ၁၀ ထည်အထက်:</strong> GSM 180 = <strong>17,000 MMK</strong> • GSM 240 = <strong>22,000 MMK</strong></span>
+        <span class="font-bold text-[#38bdf8]">★ ၃၀ ထည်အထက်: GSM 180 = 15,000 MMK • GSM 240 = 19,000 MMK</span>
+      </div>
+
+      <!-- Dynamic Tab Content Container -->
+      <div id="catalogTabContent" class="min-h-[300px]"></div>
+    </section>
+
+    <!-- ================= CONTACT / ORDER FORM + WHERE ORDERS GO LOG ================= -->
+    <section id="contact" class="scroll-mt-28 space-y-8">
+      <div>
+        <p class="text-xs font-mono-code uppercase tracking-widest text-[#38bdf8] mb-1">04 // ORDER FLOW &amp; REVIEWS</p>
+        <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">အော်ဒါတင်ရန်နှင့် အော်ဒါရောက်ရှိရာနေရာ</h2>
+        <p class="text-sm text-slate-300 mt-1.5">
+          Order တင်လိုက်လျှင် ဤစာမျက်နှာရှိ <strong>နောက်ဆုံးတင်ထားသော အော်ဒါစာရင်း (Order Log)</strong> ထဲတွင် သိမ်းဆည်းပေးပြီး၊ <strong>Copy Order Summary</strong> ဖြင့် ကူးယူ၍ TeeLab Messenger / Viber / ဖုန်းသို့ တိုက်ရိုက်ပေးပို့နိုင်ပါသည်။
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Left: Order Form (6 cols) -->
+        <div class="lg:col-span-6 glass-panel rounded-3xl p-6 sm:p-8 space-y-5">
+          <div>
+            <h3 class="text-xl font-bold text-white mb-1">TeeLab အော်ဒါဖောင် (Order Form)</h3>
+            <p class="text-xs sm:text-sm text-slate-400">တီရှပ် (GSM 180 / 240 - White/Black)၊ Metal Poster (A4/A3) နှင့် DTF Sticker အော်ဒါများကို ဖြည့်သွင်းပေးပို့ပါ။</p>
+          </div>
+
+          <form id="contactForm" onsubmit="handleContactSubmit(event)" class="space-y-4">
+            <div>
+              <label for="contactName" class="block text-xs font-semibold text-slate-300 mb-1.5">ဝယ်ယူသူ အမည်</label>
+              <input id="contactName" name="name" type="text" required placeholder="ဥပမာ - ကိုမင်းခန့်" class="w-full px-4 py-2.5 rounded-xl bg-[#090d16]/85 border border-slate-700/80 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-[#38bdf8] focus:ring-2 focus:ring-[#38bdf8]/20 transition" />
+            </div>
+
+            <div>
+              <label for="contactEmail" class="block text-xs font-semibold text-slate-300 mb-1.5">ဖုန်းနံပါတ် (သို့မဟုတ်) Viber / Telegram / Messenger</label>
+              <input id="contactEmail" name="email" type="text" required placeholder="ဥပမာ - 09-xxxxxxxxx" class="w-full px-4 py-2.5 rounded-xl bg-[#090d16]/85 border border-slate-700/80 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-[#38bdf8] focus:ring-2 focus:ring-[#38bdf8]/20 transition" />
+            </div>
+
+            <div>
+              <label for="contactAddress" class="block text-xs font-semibold text-slate-300 mb-1.5">ပို့ဆောင်ရမည့် လိပ်စာ (Address)</label>
+              <input id="contactAddress" name="address" type="text" placeholder="ဥပမာ - Magway မြို့ / မြို့နယ်နှင့် လိပ်စာ" class="w-full px-4 py-2.5 rounded-xl bg-[#090d16]/85 border border-slate-700/80 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-[#38bdf8] focus:ring-2 focus:ring-[#38bdf8]/20 transition" />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="contactProduct" class="block text-xs font-semibold text-slate-300 mb-1.5">ပစ္စည်းအမျိုးအစား (Product)</label>
+                <select id="contactProduct" name="product" onchange="updateOrderFormEstimate()" class="w-full px-3.5 py-2.5 rounded-xl bg-[#090d16]/85 border border-slate-700/80 text-slate-100 text-xs sm:text-sm focus:outline-none focus:border-[#38bdf8] transition">
+                  <option value="tee-180-white">T-Shirt White (GSM 180)</option>
+                  <option value="tee-180-black">T-Shirt Black (GSM 180)</option>
+                  <option value="tee-240-white">T-Shirt White (GSM 240)</option>
+                  <option value="tee-240-black">T-Shirt Black (GSM 240)</option>
+                  <option value="poster-a4">Metal Poster (A4 — 20,000 MMK)</option>
+                  <option value="poster-a3">Metal Poster (A3 — 40,000 MMK)</option>
+                  <option value="dtf-sticker">DTF Sticker (စိတ်ကြိုက်)</option>
+                </select>
+              </div>
+              <div>
+                <label for="contactQty" class="block text-xs font-semibold text-slate-300 mb-1.5">အရေအတွက် (Quantity)</label>
+                <input id="contactQty" name="qty" type="number" min="1" max="1000" value="1" oninput="updateOrderFormEstimate()" class="w-full px-4 py-2.5 rounded-xl bg-[#090d16]/85 border border-slate-700/80 text-white text-sm font-mono-code focus:outline-none focus:border-[#38bdf8] transition" />
+              </div>
+            </div>
+
+            <!-- Live Order Form Price Preview -->
+            <div id="orderFormPriceBanner" class="rounded-2xl bg-[#090d16]/90 border border-[#38bdf8]/35 px-4 py-2.5 flex items-center justify-between gap-2 text-xs">
+              <div>
+                <div class="text-slate-400">ခန့်မှန်းကျသင့်ငွေ (Auto Calculated)</div>
+                <div id="orderFormEstimateText" class="text-sm sm:text-base font-extrabold text-[#38bdf8] font-mono-code">19,000 MMK (1 × 19,000)</div>
+              </div>
+              <span id="orderFormTierBadge" class="px-2.5 py-1 rounded-lg bg-[#38bdf8]/15 text-[#38bdf8] border border-[#38bdf8]/30 font-semibold text-[11px] shrink-0">
+                လက်လီဈေး
+              </span>
+            </div>
+
+            <div>
+              <label for="contactMessage" class="block text-xs font-semibold text-slate-300 mb-1.5">အော်ဒါအသေးစိတ် / မှတ်ချက် (Notes)</label>
+              <textarea id="contactMessage" name="message" rows="4" required placeholder="ဥပမာ - L ဆိုဒ်၊ ပုံဒီဇိုင်းအကြောင်း သို့မဟုတ် အခြားမှတ်ချက်များ..." class="w-full px-4 py-2.5 rounded-xl bg-[#090d16]/85 border border-slate-700/80 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-[#38bdf8] focus:ring-2 focus:ring-[#38bdf8]/20 transition resize-none"></textarea>
+            </div>
+
+            <button type="submit" class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-[#38bdf8] to-[#0ea5e9] hover:from-sky-300 hover:to-[#38bdf8] text-[#090d16] font-bold text-sm sm:text-base shadow-lg shadow-[#38bdf8]/30 transition-all active:scale-[0.99]">
+              အော်ဒါတင်ပြီး Telegram သို့ တိုက်ရိုက်ပို့မည် (Submit &amp; Send)
+            </button>
+          </form>
+
+          <!-- Prominent Post-Submit Confirmation Banner (Fallback if popup is blocked) -->
+          <div id="orderSuccessBanner" class="hidden rounded-2xl bg-emerald-500/15 border-2 border-emerald-400/50 p-4 space-y-3">
+            <div class="flex items-start gap-2.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 mt-1.5 shrink-0 animate-pulse"></span>
+              <div class="space-y-0.5 text-xs sm:text-sm text-emerald-100">
+                <p class="font-bold text-white">အော်ဒါကို သိမ်းဆည်းပြီး Clipboard ထဲ Copy ကူးပြီးပါပြီ!</p>
+                <p>Telegram မပွင့်လာပါက အောက်ပါခလုတ်ကို နှိပ်ပြီး <strong>@TeeLabMagway</strong> ဆီ တိုက်ရိုက် Send နှိပ်ပေးပို့နိုင်ပါသည်။</p>
+              </div>
+            </div>
+            <a id="bannerTelegramOrderBtn" href="https://t.me/TeeLabMagway" target="_blank" rel="noopener noreferrer" class="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#38bdf8] hover:bg-sky-300 text-[#090d16] font-extrabold text-sm shadow-lg shadow-[#38bdf8]/30 transition">
+              <svg class="w-5 h-5 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.161c-.18 1.897-.962 6.502-1.359 8.627-.168.9-.5 1.201-.82 1.23-.697.064-1.226-.461-1.901-.903-1.056-.692-1.653-1.123-2.678-1.799-1.185-.781-.417-1.21.258-1.911.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.139-5.062 3.345-.479.329-.913.489-1.302.481-.428-.008-1.252-.241-1.865-.44-.752-.244-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.831-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635.099-.002.321.023.465.141.121.099.155.232.171.326.016.093.036.306.02.472z"/></svg>
+              <span>Send via Telegram (@TeeLabMagway)</span>
+            </a>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <button type="button" onclick="copyLatestOrderSummary()" class="py-2.5 px-3 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 text-xs font-bold transition">
+                Copy Order Summary
+              </button>
+              <a href="tel:09941639162" class="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-200 text-xs font-bold transition">
+                <span>Call 09941639162</span>
+              </a>
+            </div>
+          </div>
+
+            <button type="submit" class="w-full py-3 px-5 rounded-xl bg-gradient-to-r from-[#38bdf8] to-[#0ea5e9] hover:from-sky-300 hover:to-[#38bdf8] text-[#090d16] font-bold text-sm shadow-lg shadow-[#38bdf8]/25 transition-all active:scale-[0.99]">
+              အော်ဒါတင်မည် (Submit Order)
+            </button>
+          </form>
+
+          <!-- Where Orders Go Explanation Box -->
+          <div class="rounded-2xl bg-[#090d16]/85 border border-[#38bdf8]/30 p-4 space-y-3 text-xs text-slate-300">
+            <div class="font-bold text-[#38bdf8] flex items-center gap-1.5">
+              <span>📍 TeeLab ဆိုင်၏ တရားဝင် ဆက်သွယ်ရန် လိပ်စာနှင့် အော်ဒါပို့ဆောင်ပုံ</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1">
+              <a href="https://t.me/TeeLabMagway" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 px-3 py-2 rounded-xl bg-[#38bdf8]/15 hover:bg-[#38bdf8]/25 border border-[#38bdf8]/35 text-[#38bdf8] font-semibold transition">
+                <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.161c-.18 1.897-.962 6.502-1.359 8.627-.168.9-.5 1.201-.82 1.23-.697.064-1.226-.461-1.901-.903-1.056-.692-1.653-1.123-2.678-1.799-1.185-.781-.417-1.21.258-1.911.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.139-5.062 3.345-.479.329-.913.489-1.302.481-.428-.008-1.252-.241-1.865-.44-.752-.244-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.831-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635.099-.002.321.023.465.141.121.099.155.232.171.326.016.093.036.306.02.472z"/></svg>
+                <span class="truncate">@TeeLabMagway</span>
+              </a>
+              <a href="tel:09941639162" class="flex items-center gap-2 px-3 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/35 text-emerald-300 font-semibold transition">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" /></svg>
+                <span class="truncate">09941639162</span>
+              </a>
+              <div class="flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-800/80 border border-slate-700 text-slate-200 font-semibold">
+                <svg class="w-4 h-4 shrink-0 text-[#38bdf8]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+                <span class="truncate">Magway မြို့</span>
+              </div>
+            </div>
+            <p class="leading-relaxed">
+              ၁။ ညာဘက်ရှိ <strong>နောက်ဆုံးတင်ထားသော အော်ဒါစာရင်း (Order Log)</strong> ထဲတွင် အော်ဒါအကျဉ်းချုပ်ကို အလိုအလျောက် သိမ်းပေးပါသည်။
+              <br />
+              ၂။ <strong>Send via Telegram (@TeeLabMagway)</strong> ခလုတ်နှိပ်၍ အော်ဒါစာသားကို တိုက်ရိုက်ပေးပို့နိုင်သလို <strong>Copy Order Summary</strong> ဖြင့် ကူးယူပေးပို့နိုင်ပါသည်။
+            </p>
+          </div>
+        </div>
+
+        <!-- Right: Order Log + Customer Reviews (6 cols) -->
+        <div class="lg:col-span-6 space-y-6">
+          <!-- Submitted Order Log Card -->
+          <div class="glass-panel rounded-3xl p-6 space-y-4 border border-[#38bdf8]/35">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="text-lg sm:text-xl font-bold text-white">နောက်ဆုံးတင်ထားသော အော်ဒါစာရင်း (Order Log)</h3>
+                <p class="text-xs text-slate-400">အော်ဒါတင်ပြီးနောက် ဤနေရာတွင် ပေါ်လာပြီး Telegram သို့ တိုက်ရိုက်ပို့နိုင်ပါသည်</p>
+              </div>
+              <button type="button" onclick="copyLatestOrderSummary()" class="px-3.5 py-2 rounded-xl bg-[#38bdf8]/20 hover:bg-[#38bdf8]/30 text-[#38bdf8] border border-[#38bdf8]/40 text-xs font-bold transition shrink-0">
+                Copy Order Summary
+              </button>
+            </div>
+
+            <div id="latestOrderSummaryBox" class="rounded-2xl bg-[#090d16]/90 border border-slate-800 p-4 text-xs sm:text-sm text-slate-200 font-mono-code whitespace-pre-line leading-relaxed min-h-[110px]">
+              အော်ဒါ မတင်ရသေးပါ။ ဘယ်ဘက်ရှိ အော်ဒါဖောင်တွင် ဖြည့်သွင်းပြီး "အော်ဒါတင်မည်" ကို နှိပ်ပါ။
+            </div>
+
+            <!-- Direct Telegram & Phone Handoff Actions -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <a id="sendTelegramOrderBtn" href="https://t.me/TeeLabMagway" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#38bdf8] hover:bg-sky-300 text-[#090d16] text-xs sm:text-sm font-bold shadow-lg shadow-[#38bdf8]/25 transition">
+                <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.161c-.18 1.897-.962 6.502-1.359 8.627-.168.9-.5 1.201-.82 1.23-.697.064-1.226-.461-1.901-.903-1.056-.692-1.653-1.123-2.678-1.799-1.185-.781-.417-1.21.258-1.911.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.139-5.062 3.345-.479.329-.913.489-1.302.481-.428-.008-1.252-.241-1.865-.44-.752-.244-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.831-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635.099-.002.321.023.465.141.121.099.155.232.171.326.016.093.036.306.02.472z"/></svg>
+                <span>Send via Telegram (@TeeLabMagway)</span>
+              </a>
+              <a href="tel:09941639162" class="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-200 text-xs sm:text-sm font-bold transition">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" /></svg>
+                <span>ဖုန်းခေါ်ဆိုရန် (09941639162)</span>
+              </a>
+            </div>
+
+            <div id="submittedOrderHistoryList" class="space-y-2 max-h-40 overflow-y-auto pr-1"></div>
+          </div>
+
+          <!-- Customer Reviews Wall -->
+          <div class="glass-panel rounded-3xl p-6 space-y-5">
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="text-lg sm:text-xl font-bold text-white">ဝယ်ယူသူများ၏ သုံးသပ်ချက်များ</h3>
+                <p class="text-xs text-slate-400">TeeLab မှ မှာယူဖူးသူများ၏ မှတ်ချက်များ</p>
+              </div>
+              <span id="commentCountBadge" class="px-3 py-1 rounded-full text-xs font-mono-code bg-[#38bdf8]/15 text-[#38bdf8] border border-[#38bdf8]/30">
+                မှတ်ချက် ၃ ခု
+              </span>
+            </div>
+
+            <!-- Add Review Form -->
+            <form id="commentForm" onsubmit="handleCommentSubmit(event)" class="space-y-3 bg-[#090d16]/75 border border-slate-800/90 rounded-2xl p-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <input id="commentAuthor" type="text" required placeholder="သင့်အမည်" class="w-full px-3.5 py-2 rounded-xl bg-[#111827] border border-slate-700/80 text-white placeholder-slate-500 text-xs sm:text-sm focus:outline-none focus:border-[#38bdf8] transition" />
+                <select id="commentVibe" class="w-full px-3.5 py-2 rounded-xl bg-[#111827] border border-slate-700/80 text-slate-200 text-xs sm:text-sm focus:outline-none focus:border-[#38bdf8] transition">
+                  <option value="5★ ပုံနှိပ်အရည်အသွေးကောင်း">5★ ပုံနှိပ်အရည်အသွေးကောင်း</option>
+                  <option value="5★ GSM 240 အသားထူကောင်း">5★ GSM 240 အသားထူကောင်း</option>
+                  <option value="5★ Metal Poster / DTF Sticker ရှယ်">5★ Metal Poster / DTF Sticker ရှယ်</option>
+                </select>
+              </div>
+              <div class="flex flex-col sm:flex-row gap-2.5">
+                <input id="commentText" type="text" required placeholder="အမြင်လေး ရေးပေးပါဦး..." class="flex-1 px-3.5 py-2 rounded-xl bg-[#111827] border border-slate-700/80 text-white placeholder-slate-500 text-xs sm:text-sm focus:outline-none focus:border-[#38bdf8] transition" />
+                <button type="submit" class="px-4 py-2 rounded-xl bg-[#38bdf8]/20 hover:bg-[#38bdf8]/30 text-[#38bdf8] border border-[#38bdf8]/35 font-semibold text-xs sm:text-sm transition shrink-0">
+                  မှတ်ချက်တင်မည်
+                </button>
+              </div>
+            </form>
+
+            <!-- Reviews Feed -->
+            <div id="commentsList" class="space-y-3 max-h-64 overflow-y-auto pr-1"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="relative z-10 border-t border-slate-800/80 bg-[#090d16]/85 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-400">
+      <div class="text-center sm:text-left space-y-1">
+        <p>© <span id="footerYear">2026</span> <span class="font-bold italic text-white">Tee<span class="text-[#38bdf8]">Lab</span></span> — CREATE YOUR TEE. Magway မြို့။</p>
+        <p class="flex flex-wrap items-center justify-center sm:justify-start gap-x-3 gap-y-1 text-xs">
+          <a href="https://t.me/TeeLabMagway" target="_blank" rel="noopener noreferrer" class="text-[#38bdf8] hover:underline">Telegram: @TeeLabMagway</a>
+          <span>•</span>
+          <a href="tel:09941639162" class="text-emerald-300 hover:underline">Phone: 09941639162</a>
+          <span>•</span>
+          <span>Location: Magway မြို့</span>
+        </p>
+      </div>
+      <a href="#home" class="inline-flex items-center gap-1.5 text-slate-300 hover:text-[#38bdf8] font-medium transition">
+        <span>အပေါ်ဆုံးသို့ ပြန်သွားရန်</span>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+        </svg>
+      </a>
+    </div>
+  </footer>
+
+  <!-- Product Detail & Quick-Order Modal -->
+  <div id="projectModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modalProjectTitle">
+    <div class="glass-panel rounded-3xl max-w-xl w-full p-6 sm:p-7 border border-[#38bdf8]/40 shadow-2xl space-y-5 relative max-h-[90vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <span id="modalProjectCategory" class="text-xs font-mono-code uppercase tracking-wider text-[#38bdf8]">အသေးစိတ်</span>
+          <h3 id="modalProjectTitle" class="text-xl sm:text-2xl font-bold text-white mt-1"></h3>
+        </div>
+        <button type="button" onclick="closeProjectModal()" aria-label="ပိတ်မည်" class="p-2 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Product Preview Banner -->
+      <div id="modalProjectBanner" class="h-36 rounded-2xl bg-gradient-to-r from-[#38bdf8]/20 via-[#111827] to-[#0ea5e9]/20 border border-[#38bdf8]/25 p-4 flex flex-col justify-between">
+        <img id="modalProductPhoto" src="" alt="" onerror="this.classList.add('hidden')" class="hidden h-20 w-auto object-contain mx-auto rounded-lg" />
+        <div class="flex items-center justify-between text-xs font-mono-code">
+          <span id="modalProjectPrice" class="px-3 py-1 rounded-full bg-[#090d16]/85 text-[#38bdf8] border border-[#38bdf8]/30 font-semibold"></span>
+          <span id="modalProjectCodeBadge" class="text-slate-300">၁၀ ထည်+ လက်ကားဈေး</span>
+        </div>
+      </div>
+
+      <p id="modalProjectDescription" class="text-slate-300 text-sm sm:text-base leading-relaxed"></p>
+
+      <!-- Size Selector -->
+      <div class="space-y-2">
+        <label class="block text-xs font-semibold text-slate-300">အရွယ်အစား (Size) ရွေးချယ်ပါ</label>
+        <div id="modalSizeOptions" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <!-- Color / Finish Selector -->
+      <div class="space-y-2">
+        <label class="block text-xs font-semibold text-slate-300">အရောင် / အမျိုးအစား ရွေးချယ်ပါ</label>
+        <div id="modalColorOptions" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <!-- Quantity Input & Live Wholesale Indicator inside Modal -->
+      <div class="space-y-2">
+        <div class="flex items-center justify-between">
+          <label for="modalQtyInput" class="block text-xs font-semibold text-slate-300">အရေအတွက် (၁ ထည် မှ ၁၀၀+ ထည်ထိ)</label>
+          <span id="modalWholesaleBadge" class="hidden px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/35">
+            အထည် ၁၀ ထည်ကစပြီး လက်ကားဈေး ရရှိပါသည်
+          </span>
+        </div>
+        <input id="modalQtyInput" type="number" min="1" max="1000" value="1" oninput="updateModalWholesaleState()" class="w-full px-3.5 py-2 rounded-xl bg-[#090d16]/90 border border-slate-700 text-white text-sm font-mono-code focus:outline-none focus:border-[#38bdf8]" />
+      </div>
+
+      <!-- Highlights -->
+      <div class="space-y-2">
+        <p class="text-xs font-semibold text-slate-400">အထူးအချက်အလက်များ</p>
+        <ul id="modalProjectHighlights" class="space-y-1.5 text-sm text-slate-200 list-disc list-inside"></ul>
+      </div>
+
+      <div class="pt-3 border-t border-slate-800 flex flex-wrap items-center justify-end gap-3">
+        <button type="button" onclick="closeProjectModal()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-medium transition">
+          ပိတ်မည်
+        </button>
+        <button type="button" onclick="addConfiguredItemToInquiry()" class="px-5 py-2.5 rounded-xl bg-[#38bdf8] hover:bg-sky-300 text-[#090d16] text-sm font-bold shadow-lg shadow-[#38bdf8]/25 transition">
+          အော်ဒါစာရင်းထဲ ထည့်မည်
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * =========================================================================
+     * 1. STATE & TEELAB CATALOG DATA (T-SHIRTS + METAL POSTERS + DTF STICKERS)
+     * =========================================================================
+     */
+    const catalogProducts = [
+      {
+        id: 'tee-gsm-180',
+        category: 'tshirts',
+        title: 'GSM 180 စိတ်ကြိုက်တီရှပ် (White / Black)',
+        tag: 'GSM 180 • ပေါ့ပါးအေးမြ',
+        price: '19,000 MMK',
+        unitAmount: 19000,
+        photoUrl: '',
+        sizes: ['S', 'M', 'L', 'XL', 'XXL'],
+        colors: ['White (အဖြူ)', 'Black (အမဲ)'],
+        summary: '၁–၉ ထည်: 19,000 MMK | ၁၀–၂၉ ထည်: 17,000 MMK | ၃၀+ ထည်: 15,000 MMK။',
+        description: 'အဖြူ (White) နှင့် အမဲ (Black) နှစ်ရောင်ဖြင့် ရရှိနိုင်သော GSM 180 စိတ်ကြိုက်ပုံနှိပ် တီရှပ်။',
+        highlights: [
+          'လက်လီ (၁–၉ ထည်) - 19,000 MMK',
+          'လက်ကား Tier 1 (၁၀–၂၉ ထည်) - 17,000 MMK',
+          'လက်ကား Tier 2 (၃၀+ ထည်) - 15,000 MMK'
+        ]
+      },
+      {
+        id: 'tee-gsm-240',
+        category: 'tshirts',
+        title: 'GSM 240 Heavyweight တီရှပ် (White / Black)',
+        tag: 'GSM 240 • အသားထူရှယ်',
+        price: '24,000 MMK',
+        unitAmount: 24000,
+        photoUrl: '',
+        sizes: ['S', 'M', 'L', 'XL', 'XXL'],
+        colors: ['White (အဖြူ)', 'Black (အမဲ)'],
+        summary: '၁–၉ ထည်: 24,000 MMK | ၁၀–၂၉ ထည်: 22,000 MMK | ၃၀+ ထည်: 19,000 MMK။',
+        description: 'အသားထူထဲခိုင်ခံ့သော GSM 240 တီရှပ်ကို White နှင့် Black နှစ်ရောင်ဖြင့် စိတ်ကြိုက်ပုံနှိပ်နိုင်ပါသည်။',
+        highlights: [
+          'လက်လီ (၁–၉ ထည်) - 24,000 MMK',
+          'လက်ကား Tier 1 (၁၀–၂၉ ထည်) - 22,000 MMK',
+          'လက်ကား Tier 2 (၃၀+ ထည်) - 19,000 MMK'
+        ]
+      },
+      {
+        id: 'tee-gsm-240',
+        category: 'tshirts',
+        title: 'GSM 240 Heavyweight တီရှပ် (White / Black)',
+        tag: 'GSM 240 • အသားထူရှယ်',
+        price: '24,000 MMK',
+        unitAmount: 24000,
+        photoUrl: '',
+        sizes: ['S', 'M', 'L', 'XL', 'XXL'],
+        colors: ['White (အဖြူ)', 'Black (အမဲ)'],
+        summary: 'အသားထူထဲခိုင်ခံ့သော GSM 240 တီရှပ်ကို White နှင့် Black နှစ်ရောင်ဖြင့် စိတ်ကြိုက်ပုံနှိပ်နိုင်ပါသည်။',
+        description: '၁ ထည်မှစပြီး ၁၀၀+ ထည်အထိ မှာယူနိုင်ပြီး အထည် ၁၀ ထည်ကစပြီး လက်ကားဈေး ရရှိပါသည်။',
+        highlights: [
+          'တစ်ထည်ဈေး - 24,000 MMK (အထည် ၁၀ ထည်ကစပြီး လက်ကားဈေး ရရှိပါသည်)',
+          'White (အဖြူ) နှင့် Black (အမဲ) နှစ်ရောင် သီးသန့်',
+          '၁ ထည်မှ ၁၀၀+ ထည်အထိ အော်ဒါလက်ခံသည်'
+        ]
+      },
+      {
+        id: 'metal-poster-a4',
+        category: 'metalposters',
+        title: 'Metal Poster — A4 Size',
+        tag: 'A4 Size • သတ္တုပိုစတာ',
+        price: '20,000 MMK',
+        unitAmount: 20000,
+        photoUrl: '',
+        sizes: ['A4 Size (210 × 297 mm)'],
+        colors: ['High-Gloss Aluminum'],
+        summary: 'အရောင်တောက်ပပြတ်သားပြီး နှစ်ရှည်ခံသော A4 Size Metal Poster။',
+        description: 'မိမိကြိုက်နှစ်သက်ရာ ပုံ/ဒီဇိုင်းကို တင်ပြီး A4 Metal Poster မှာယူနိုင်ပါသည်။',
+        highlights: [
+          'A4 Size တစ်ချပ်ဈေး - 20,000 MMK',
+          'ရေစိုခံ၊ တွန့်ကြေခြင်းမရှိဘဲ ကြည်လင်ပြတ်သားသည်'
+        ]
+      },
+      {
+        id: 'metal-poster-a3',
+        category: 'metalposters',
+        title: 'Metal Poster — A3 Size',
+        tag: 'A3 Size • ပိုကြီးသော အရွယ်',
+        price: '40,000 MMK',
+        unitAmount: 40000,
+        photoUrl: '',
+        sizes: ['A3 Size (297 × 420 mm)'],
+        colors: ['High-Gloss Aluminum'],
+        summary: 'နံရံတွင် ထင်ရှားစွာ ချိတ်ဆွဲနိုင်မည့် A3 Size Metal Poster။',
+        description: 'A4 ထက် ပိုကြီးမားသော A3 Size Metal Poster ကို စိတ်ကြိုက်ပုံဖြင့် မှာယူနိုင်ပါသည်။',
+        highlights: [
+          'A3 Size တစ်ချပ်ဈေး - 40,000 MMK',
+          'အနုစိတ်ပုံများကို ပြတ်သားတောက်ပစွာ ဖော်ပြသည်'
+        ]
+      },
+      {
+        id: 'dtf-sticker-custom',
+        category: 'dtfstickers',
+        title: 'DTF Sticker စိတ်ကြိုက်ပုံနှိပ်',
+        tag: 'DTF Sticker • Custom Print',
+        price: 'စိတ်ကြိုက် Size / Sheet',
+        unitAmount: 0,
+        photoUrl: '',
+        sizes: ['Custom Size', 'A4 Sheet', 'A3 Sheet'],
+        colors: ['White Backing', 'Black Preview', 'Sheet Layout'],
+        summary: 'ကိုယ်ပိုင်ဒီဇိုင်း DTF Sticker များကို White / Black / Sheet နမူနာကြည့်ပြီး မှာယူနိုင်ပါသည်။',
+        description: 'တီရှပ်နှင့် အခြားပစ္စည်းများအတွက် DTF Sticker ပုံများ တင်၍ မှာယူနိုင်ပါသည်။',
+        highlights: [
+          'White / Black / Sheet နမူနာဖြင့် ကြိုတင်စမ်းသပ်နိုင်သည်',
+          'အရေအတွက်အလိုက် ဆိုင်နှင့် တိုက်ရိုက်ညှိနှိုင်း မှာယူနိုင်သည်'
+        ]
+      }
+    ];
+
+    // T-Shirt Studio State
+    let studioTeeColor = 'black';
+    let studioTeeGsm = 180;
+    let studioUploadedFileName = '';
+
+    // Dedicated Metal Poster Studio State
+    let dedicatedPosterSize = 'A4';
+    let posterUploadedFileName = '';
+
+    // Dedicated DTF Sticker Studio State
+    let dtfPreviewMode = 'white'; // 'white' | 'black' | 'sheet'
+    let dtfUploadedFileName = '';
+
+    // Modal State
+    let selectedModalItem = null;
+    let selectedSize = 'L';
+    let selectedColor = 'White (အဖြူ)';
+
+    // Order Log State
+    const ORDER_LOG_STORAGE_KEY = 'teelab_magway_orders_v1';
+    let submittedOrders = [];
+    let latestOrderText = '';
+
+    const initialComments = [
+      {
+        id: 1,
+        author: 'အောင်ကျော်',
+        vibe: '5★ GSM 240 အသားထူကောင်း',
+        text: 'အမဲရောင် GSM 240 အသားက တော်တော်ထူပြီး ပုံနှိပ်အရောင်လည်း အရမ်းကြည်တယ်။',
+        time: 'ယခုလေးတင်'
+      },
+      {
+        id: 2,
+        author: 'စုမြတ်',
+        vibe: '5★ Metal Poster / DTF Sticker ရှယ်',
+        text: 'Metal Poster A3 နဲ့ DTF Sticker မှာလိုက်တာ အရမ်းမိုက်ပါတယ်။',
+        time: 'လွန်ခဲ့သော ၃ နာရီ'
+      },
+      {
+        id: 3,
+        author: 'ဇေယျာထက်',
+        vibe: '5★ ပုံနှိပ်အရည်အသွေးကောင်း',
+        text: 'အဖွဲ့အတွက် အဖြူရောင် GSM 180 ၁၅ ထည် မှာတာ လက်ကားဈေးနဲ့ အဆင်ပြေတယ်။',
+        time: 'လွန်ခဲ့သော ၁ ရက်'
+      }
+    ];
+
+    let comments = [...initialComments];
+
+    /**
+     * =========================================================================
+     * 2. TOAST NOTIFICATION & CLIPBOARD HELPER (NO alert() OR confirm())
+     * =========================================================================
+     */
+    const catalogProducts = [
+      {
+        id: 'tee-gsm-180',
+        category: 'tshirts',
+        title: 'GSM 180 စိတ်ကြိုက်တီရှပ် (အဖြူ / အမဲ)',
+        tag: 'GSM 180 • ပေါ့ပါးအေးမြ',
+        price: '19,000 MMK',
+        unitAmount: 19000,
+        photoUrl: '',
+        sizes: ['S', 'M', 'L', 'XL', 'XXL'],
+        colors: ['အဖြူ (White)', 'အမဲ (Black)'],
+        summary: 'နေ့စဉ်ဝတ်ဆင်ရန် ပေါ့ပါးအေးမြပြီး ပုံနှိပ်အရည်အသွေး ကြည်လင်ပြတ်သားသော GSM 180 ချည်သားတီရှပ်။',
+        description: 'အဖြူ (White) နှင့် အမဲ (Black) နှစ်ရောင်သာ သီးသန့်ရရှိနိုင်ပြီး ၁ ထည်မှစ၍ ၁၀၀+ ထည်အထိ မှာယူနိုင်ပါသည်။ အထည် ၁၀ ထည်ကစပြီး လက်ကားဈေး ရရှိပါသည်။',
+        highlights: [
+          'တစ်ထည်ဈေး - 19,000 MMK (အထည် ၁၀ ထည်ကစပြီး လက်ကားဈေး ရရှိပါသည်)',
+          'အဖြူ (White) နှင့် အမဲ (Black) နှစ်ရောင်သာ သီးသန့်ရရှိနိုင်သည်',
+          'ဆိုဒ်စုံ S, M, L, XL, XXL နှင့် ၁ ထည်မှ ၁၀၀+ ထည်အထိ မှာယူနိုင်သည်'
+        ]
+      },
+      {
+        id: 'tee-gsm-240',
+        category: 'tshirts',
+        title: 'GSM 240 Heavyweight စိတ်ကြိုက်တီရှပ် (အဖြူ / အမဲ)',
+        tag: 'GSM 240 • အသားထူရှယ်',
+        price: '24,000 MMK',
+        unitAmount: 24000,
+        photoUrl: '',
+        sizes: ['S', 'M', 'L', 'XL', 'XXL'],
+        colors: ['အဖြူ (White)', 'အမဲ (Black)'],
+        summary: 'အသားထူထဲခိုင်ခံ့ပြီး လည်ပင်းသား ကျစ်လျစ်ကာ Streetwear ပုံစံ အကျလှသော GSM 240 တီရှပ်။',
+        description: 'အထူအပါး ပိုမိုကောင်းမွန်သော GSM 240 အသားဖြစ်ပြီး အဖြူ (White) နှင့် အမဲ (Black) နှစ်ရောင် ရရှိနိုင်ပါသည်။ ၁ ထည်မှ ၁၀၀+ ထည်အထိ မှာယူနိုင်ပြီး အထည် ၁၀ ထည်ကစပြီး လက်ကားဈေး ရရှိပါသည်။',
+        highlights: [
+          'တစ်ထည်ဈေး - 24,000 MMK (အထည် ၁၀ ထည်ကစပြီး လက်ကားဈေး ရရှိပါသည်)',
+          'GSM 240 အသားထူ ချည်သားစစ်စစ် — အဖြူ (White) / အမဲ (Black)',
+          'ဆိုဒ်စုံ S, M, L, XL, XXL ဖြင့် ၁ ထည်မှ ၁၀၀+ ထည်အထိ အော်ဒါလက်ခံသည်'
+        ]
+      },
+      {
+        id: 'metal-poster-a4',
+        category: 'metalposters',
+        title: 'Metal Poster (A4 Size)',
+        tag: 'A4 Size • သတ္တုပိုစတာ',
+        price: '20,000 MMK',
+        unitAmount: 20000,
+        photoUrl: '',
+        sizes: ['A4 Size (210 × 297 mm)'],
+        colors: ['High-Gloss Aluminum Sublimation'],
+        summary: 'အရောင်တောက်ပပြတ်သားပြီး ရေစိုခံ၊ နှစ်ရှည်ခံသော A4 အရွယ်အစား High-Gloss Aluminum Metal Poster။',
+        description: 'အခန်းအလှဆင်ရန်၊ ဂိမ်းခန်း၊ စတူဒီယိုနှင့် လက်ဆောင်ပေးရန် အထူးသင့်တော်သော A4 Size Metal Poster ဖြစ်ပါသည်။ မိမိကြိုက်နှစ်သက်ရာ ဓာတ်ပုံ/ဒီဇိုင်းကို ပေးပို့၍ မှာယူနိုင်ပါသည်။',
+        highlights: [
+          'A4 Size တစ်ချပ်ဈေး - 20,000 MMK',
+          'High-Gloss Aluminum Sublimation Print ဖြစ်၍ အရောင်အသွေး အထူးတောက်ပသည်',
+          'စက္ကူပိုစတာများကဲ့သို့ စုတ်ပြဲခြင်း၊ တွန့်ကြေခြင်း မရှိဘဲ နှစ်ရှည်ခံသည်'
+        ]
+      },
+      {
+        id: 'metal-poster-a3',
+        category: 'metalposters',
+        title: 'Metal Poster (A3 Size)',
+        tag: 'A3 Size • ပိုကြီးသော အရွယ်',
+        price: '40,000 MMK',
+        unitAmount: 40000,
+        photoUrl: '',
+        sizes: ['A3 Size (297 × 420 mm)'],
+        colors: ['High-Gloss Aluminum Sublimation'],
+        summary: 'နံရံတွင် ထင်ရှားခမ်းနားစွာ ချိတ်ဆွဲနိုင်မည့် A3 အရွယ်အစား Large Format Aluminum Metal Poster။',
+        description: 'A4 ထက် နှစ်ဆကြီးမားသော A3 Size ဖြစ်ပြီး Anime, Gaming, Movie နှင့် ကိုယ်ပိုင်အမှတ်တရ ဓာတ်ပုံများကို သတ္တုပြားပေါ်တွင် အရည်အသွေးမြင့် ပုံနှိပ်ပေးပါသည်။',
+        highlights: [
+          'A3 Size တစ်ချပ်ဈေး - 40,000 MMK',
+          'Large Format High-Gloss Aluminum Sublimation Print နည်းပညာ',
+          'မိမိပေးပို့သော ပုံအတိုင်း အနုစိတ် ပြတ်သားစွာ ဖန်တီးပေးသည်'
+        ]
+      }
+    ];
+
+    // Studio Mockup State
+    let studioProductType = 'tee'; // 'tee' or 'poster'
+    let studioTeeColor = 'black'; // 'black' or 'white'
+    let studioTeeGsm = 180; // 180 or 240
+    let studioPosterSize = 'A4'; // 'A4' or 'A3'
+    let studioUploadedFileName = '';
+
+    // Modal State
+    let selectedModalItem = null;
+    let selectedSize = 'L';
+    let selectedColor = 'အမဲ (Black)';
+
+    const initialComments = [
+      {
+        id: 1,
+        author: 'အောင်ကျော်',
+        vibe: '5★ GSM 240 အသားထူကောင်း',
+        text: 'အမဲရောင် GSM 240 အသားက တော်တော်ထူပြီး ပုံနှိပ်အရောင်လည်း အရမ်းကြည်တယ်။',
+        time: 'ယခုလေးတင်'
+      },
+      {
+        id: 2,
+        author: 'စုမြတ်',
+        vibe: '5★ Metal Poster အရမ်းလှ',
+        text: 'Metal Poster A3 ဆိုဒ် မှာလိုက်တာ အခန်းနံရံမှာ ကပ်ထားတာ အရမ်းမိုက်ပါတယ်။',
+        time: 'လွန်ခဲ့သော ၃ နာရီ'
+      },
+      {
+        id: 3,
+        author: 'ဇေယျာထက်',
+        vibe: '5★ ပုံနှိပ်အရည်အသွေးကောင်း',
+        text: 'အဖွဲ့အတွက် အဖြူရောင် GSM 180 ၁၅ ထည် မှာတာ လက်ကားဈေးနဲ့ အဆင်ပြေတယ်။',
+        time: 'လွန်ခဲ့သော ၁ ရက်'
+      }
+    ];
+
+    let comments = [...initialComments];
+
+    /**
+     * =========================================================================
+     * 2. TOAST NOTIFICATION HELPER (NO alert() OR confirm())
+     * =========================================================================
+     */
+    function showToast(message, type = 'info') {
+      try {
+        const container = document.getElementById('toastContainer');
+        if (!container) return;
+
+        const toast = document.createElement('div');
+        const accentClass =
+          type === 'success'
+            ? 'border-[#38bdf8]/50 text-sky-100'
+            : 'border-[#38bdf8]/35 text-slate-100';
+
+        toast.className = `toast-enter glass-panel border ${accentClass} rounded-2xl px-4 py-3 text-xs sm:text-sm font-medium shadow-xl flex items-center gap-2.5`;
+        toast.innerHTML = `
+          <span class="w-2 h-2 rounded-full ${type === 'success' ? 'bg-[#38bdf8]' : 'bg-[#0ea5e9]'} shrink-0"></span>
+          <span>${escapeHtml(message)}</span>
+        `;
+
+        container.appendChild(toast);
+
+        setTimeout(() => {
+          toast.style.opacity = '0';
+          toast.style.transform = 'translateY(8px)';
+          toast.style.transition = 'all 0.22s ease';
+          setTimeout(() => toast.remove(), 240);
+        }, 3200);
+      } catch (err) {
+        console.error('Toast error:', err);
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    /**
+     * =========================================================================
+     * 3. TOGGLEABLE NEON FLASK INTRO OVERLAY
+     * =========================================================================
+     */
+    function openIntroOverlay() {
+      const overlay = document.getElementById('introOverlay');
+      if (!overlay) return;
+      overlay.classList.remove('hidden');
+      overlay.classList.add('flex');
+    }
+
+    function dismissIntroOverlay() {
+      const overlay = document.getElementById('introOverlay');
+      if (!overlay) return;
+      overlay.classList.add('hidden');
+      overlay.classList.remove('flex');
+    }
+
+    /**
+     * =========================================================================
+     * 4. COSMIC STARFIELD & OCCASIONAL SHOOTING STARS CANVAS
+     * =========================================================================
+     */
+    function initStarfield() {
+      const canvas = document.getElementById('starfieldCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      let width = 0;
+      let height = 0;
+      let stars = [];
+      let shootingStars = [];
+      let lastShootingStarTime = 0;
+
+      function resizeCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const targetCount = Math.min(Math.max(Math.floor((width * height) / 9000), 65), 180);
+        stars = Array.from({ length: targetCount }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: Math.random() * 1.45 + 0.35,
+          alpha: Math.random() * 0.7 + 0.2,
+          twinkleSpeed: (Math.random() * 0.015 + 0.004) * (Math.random() < 0.5 ? 1 : -1),
+          driftY: Math.random() * 0.12 + 0.02
+        }));
+      }
+
+      function spawnShootingStar(now) {
+        if (now - lastShootingStarTime < 3400) return;
+        if (Math.random() > 0.025) return;
+        lastShootingStarTime = now;
+
+        shootingStars.push({
+          x: Math.random() * width * 0.75 + width * 0.1,
+          y: Math.random() * height * 0.35,
+          vx: -(Math.random() * 6 + 6),
+          vy: Math.random() * 3.5 + 2.5,
+          len: Math.random() * 70 + 45,
+          life: 1.0,
+          decay: Math.random() * 0.018 + 0.015
+        });
+      }
+
+      function render(now) {
+        try {
+          ctx.clearRect(0, 0, width, height);
+
+          for (let i = 0; i < stars.length; i++) {
+            const s = stars[i];
+            s.alpha += s.twinkleSpeed;
+            if (s.alpha <= 0.15 || s.alpha >= 0.95) {
+              s.twinkleSpeed *= -1;
+            }
+            s.y += s.driftY;
+            if (s.y > height + 4) {
+              s.y = -4;
+              s.x = Math.random() * width;
+            }
+
+            ctx.beginPath();
+            ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(226, 232, 240, ${Math.max(0.1, Math.min(1, s.alpha))})`;
+            ctx.fill();
+          }
+
+          spawnShootingStar(now);
+          for (let i = shootingStars.length - 1; i >= 0; i--) {
+            const st = shootingStars[i];
+            st.x += st.vx;
+            st.y += st.vy;
+            st.life -= st.decay;
+
+            if (st.life <= 0 || st.x < -120 || st.y > height + 120) {
+              shootingStars.splice(i, 1);
+              continue;
+            }
+
+            const tailX = st.x - st.vx * (st.len / 8);
+            const tailY = st.y - st.vy * (st.len / 8);
+            const grad = ctx.createLinearGradient(st.x, st.y, tailX, tailY);
+            grad.addColorStop(0, `rgba(56, 189, 248, ${st.life * 0.9})`);
+            grad.addColorStop(1, 'rgba(14, 165, 233, 0)');
+
+            ctx.beginPath();
+            ctx.moveTo(st.x, st.y);
+            ctx.lineTo(tailX, tailY);
+            ctx.strokeStyle = grad;
+            ctx.lineWidth = 1.6;
+            ctx.stroke();
+          }
+        } catch (err) {
+          console.error('Starfield loop error:', err);
+        }
+
+        requestAnimationFrame(render);
+      }
+
+      resizeCanvas();
+      window.addEventListener('resize', resizeCanvas);
+      requestAnimationFrame(render);
+    }
+
+    /**
+     * =========================================================================
+     * 5. INTERACTIVE 3D TILT FOR TEELAB LAB PASS CARD (MOUSE + TOUCH)
+     * =========================================================================
+     */
+    function init3DCardTilt() {
+      const stage = document.getElementById('heroIdStage');
+      const card = document.getElementById('heroIdCard');
+      const glare = document.getElementById('heroCardGlare');
+      if (!stage || !card) return;
+
+      const maxTilt = 14;
+
+      function updateTiltFromPoint(clientX, clientY) {
+        const rect = stage.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+
+        const normX = (clientX - rect.left) / rect.width;
+        const normY = (clientY - rect.top) / rect.height;
+        const clampedX = Math.max(0, Math.min(1, normX));
+        const clampedY = Math.max(0, Math.min(1, normY));
+
+        const rotateY = (clampedX - 0.5) * maxTilt * 2;
+        const rotateX = (0.5 - clampedY) * maxTilt * 2;
+
+        card.style.transform = `rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) scale3d(1.02, 1.02, 1.02)`;
+
+        if (glare) {
+          glare.style.opacity = '1';
+          glare.style.background = `radial-gradient(circle at ${(clampedX * 100).toFixed(0)}% ${(clampedY * 100).toFixed(0)}%, rgba(56, 189, 248, 0.25), transparent 62%)`;
+        }
+      }
+
+      function resetTilt() {
+        card.style.transform = 'rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+        if (glare) {
+          glare.style.opacity = '0';
+        }
+      }
+
+      stage.addEventListener('mousemove', (e) => updateTiltFromPoint(e.clientX, e.clientY));
+      stage.addEventListener('mouseleave', resetTilt);
+
+      stage.addEventListener('touchstart', (e) => {
+        if (e.touches && e.touches[0]) {
+          updateTiltFromPoint(e.touches[0].clientX, e.touches[0].clientY);
+        }
+      }, { passive: true });
+
+      stage.addEventListener('touchmove', (e) => {
+        if (e.touches && e.touches[0]) {
+          updateTiltFromPoint(e.touches[0].clientX, e.touches[0].clientY);
+        }
+      }, { passive: true });
+
+      stage.addEventListener('touchend', resetTilt);
+    }
+
+    /**
+     * =========================================================================
+     * 6. STUDIO TAB TOGGLE ("ပုံနှိပ်စတူဒီယို" / "အထည်သားနှင့် ဈေးနှုန်း")
+     * =========================================================================
+     */
+    function setStudioTabMode(mode) {
+      const printBtn = document.getElementById('modePrintBtn');
+      const fabricBtn = document.getElementById('modeFabricBtn');
+      const titleEl = document.getElementById('studioModeTitle');
+      const subtitleEl = document.getElementById('studioModeSubtitle');
+      const descEl = document.getElementById('studioModeDescription');
+
+      if (!printBtn || !fabricBtn || !titleEl || !subtitleEl || !descEl) return;
+
+      if (mode === 'fabric') {
+        fabricBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-[#38bdf8] text-[#090d16] shadow transition-all';
+        printBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition-all';
+        titleEl.textContent = 'White / Black တီရှပ် (GSM 180 / 240)၊ Metal Poster နှင့် DTF Sticker';
+        subtitleEl.textContent = 'GSM 180 (19,000 MMK) • GSM 240 (24,000 MMK) • Metal Poster A4 (20,000) / A3 (40,000)';
+        descEl.innerHTML = 'အကျီအရောင်အနေဖြင့် <strong class="text-white">အဖြူ (White)</strong> နှင့် <strong class="text-white">အမဲ (Black)</strong> နှစ်ရောင်သာ သီးသန့်ရရှိနိုင်ပြီး <strong class="text-[#38bdf8]">GSM 180 (19,000 MMK)</strong> နှင့် <strong class="text-[#38bdf8]">GSM 240 (24,000 MMK)</strong> တို့ကို ရွေးချယ်နိုင်ပါသည်။ Metal Poster <strong class="text-white">A4 (20,000 MMK)</strong> / <strong class="text-white">A3 (40,000 MMK)</strong> နှင့် <strong class="text-[#38bdf8]">DTF Sticker</strong> တို့ကိုလည်း မှာယူနိုင်ပါသည်။';
+      } else {
+        printBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-[#38bdf8] text-[#090d16] shadow transition-all';
+        fabricBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition-all';
+        titleEl.textContent = '၁ ထည်မှ ၁၀၀+ ထည်အထိ စိတ်ကြိုက်ပုံနှိပ် စတူဒီယို';
+        subtitleEl.textContent = 'အထည် ၁၀ ထည်ကစပြီး လက်ကားဈေး ရရှိပါသည် • White / Black • Metal Poster • DTF Sticker';
+        descEl.innerHTML = 'TeeLab တွင် ကိုယ်ပိုင်ဝတ်ဆင်ရန် <strong class="text-white">၁ ထည်တည်း</strong> မှာယူလိုသူများအတွက်ရော အဖွဲ့အစည်း၊ ပွဲအခမ်းအနားနှင့် ဆိုင်များအတွက် <strong class="text-white">၁၀၀+ ထည်အထိ</strong> စိတ်ကြိုက်ဒီဇိုင်း ပုံနှိပ်အော်ဒါတင်နိုင်ပါသည်။ <strong class="text-[#38bdf8]">အထည် ၁၀ ထည်ကစပြီး လက်ကားဈေး ရရှိပါသည်</strong>။';
+      }
+    }
+
+    /**
+     * Helper: Calculate exact tiered T-shirt unit price
+     * - Retail (1–9 pcs): GSM 180 = 19,000 | GSM 240 = 24,000
+     * - Wholesale Tier 1 (10–29 pcs): GSM 180 = 17,000 | GSM 240 = 22,000
+     * - Wholesale Tier 2 (30+ pcs): GSM 180 = 15,000 | GSM 240 = 19,000
+     */
+    function getTeeTieredPrice(gsm, qty) {
+      const q = Math.max(1, parseInt(qty || '1', 10) || 1);
+      const is240 = Number(gsm) === 240;
+      if (q >= 30) {
+        return {
+          unitPrice: is240 ? 19000 : 15000,
+          tierLabel: '၃၀+ ထည် လက်ကားဈေး'
+        };
+      }
+      if (q >= 10) {
+        return {
+          unitPrice: is240 ? 22000 : 17000,
+          tierLabel: '၁၀+ ထည် လက်ကားဈေး'
+        };
+      }
+      return {
+        unitPrice: is240 ? 24000 : 19000,
+        tierLabel: 'လက်လီဈေး'
+      };
+    }
+
+    function updateTeeStudioSummary() {
+      const qtyInput = document.getElementById('studioQtyInput');
+      const totalEl = document.getElementById('studioTotalEstimate');
+      const wholesaleBadge = document.getElementById('studioWholesaleBadge');
+      const previewBadge = document.getElementById('mockupPreviewBadge');
+
+      const qty = Math.max(1, parseInt(qtyInput?.value || '1', 10) || 1);
+      const pricing = getTeeTieredPrice(studioTeeGsm, qty);
+      const colorName = studioTeeColor === 'white' ? 'White (အဖြူ)' : 'Black (အမဲ)';
+
+      if (previewBadge) {
+        previewBadge.textContent = `တီရှပ် နမူနာ (${colorName} • GSM ${studioTeeGsm} • ${pricing.unitPrice.toLocaleString()} MMK/ထည်)`;
+      }
+      if (totalEl) {
+        totalEl.textContent = `${(pricing.unitPrice * qty).toLocaleString()} MMK`;
+      }
+      if (wholesaleBadge) {
+        if (qty >= 10) {
+          wholesaleBadge.textContent = `${pricing.tierLabel} (${pricing.unitPrice.toLocaleString()} MMK/ထည်)`;
+          wholesaleBadge.classList.remove('hidden');
+        } else {
+          wholesaleBadge.classList.add('hidden');
+        }
+      }
+    }
+
+    function sendTeeConfigToOrder() {
+      const qty = Math.max(1, parseInt(document.getElementById('studioQtyInput')?.value || '1', 10) || 1);
+      const pricing = getTeeTieredPrice(studioTeeGsm, qty);
+      const colorLabel = studioTeeColor === 'white' ? 'White (အဖြူ)' : 'Black (အမဲ)';
+      const wholesaleNote = qty >= 10 ? ` [${pricing.tierLabel}]` : '';
+      const fileNote = studioUploadedFileName ? ` | ပုံဖိုင်: ${studioUploadedFileName}` : '';
+
+      const line = `T-Shirt — ${colorLabel}, GSM ${studioTeeGsm} (${pricing.unitPrice.toLocaleString()} MMK/ထည်), အရေအတွက်: ${qty} ထည်, ခန့်မှန်း: ${(pricing.unitPrice * qty).toLocaleString()} MMK${wholesaleNote}${fileNote}`;
+      appendLineToOrderForm(line);
+      showToast('T-Shirt အချက်အလက်ကို အော်ဒါဖောင်ထဲ ထည့်ပြီးပါပြီ!', 'success');
+      document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    /* --- Dedicated Metal Poster Studio Handlers --- */
+    function setDedicatedPosterSize(size) {
+      dedicatedPosterSize = size;
+      const btnA4 = document.getElementById('dedicatedPosterA4Btn');
+      const btnA3 = document.getElementById('dedicatedPosterA3Btn');
+      const posterBox = document.getElementById('posterFrameBox');
+
+      if (size === 'A3') {
+        btnA3.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold bg-[#38bdf8] text-[#090d16] transition';
+        btnA4.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold bg-[#090d16]/80 text-slate-300 border border-slate-700 transition';
+        if (posterBox) {
+          posterBox.classList.remove('w-48', 'sm:w-52', 'h-64', 'sm:h-72');
+          posterBox.classList.add('w-56', 'sm:w-60', 'h-72', 'sm:h-80');
+        }
+      } else {
+        btnA4.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold bg-[#38bdf8] text-[#090d16] transition';
+        btnA3.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold bg-[#090d16]/80 text-slate-300 border border-slate-700 transition';
+        if (posterBox) {
+          posterBox.classList.remove('w-56', 'sm:w-60', 'h-72', 'sm:h-80');
+          posterBox.classList.add('w-48', 'sm:w-52', 'h-64', 'sm:h-72');
+        }
+      }
+      updatePosterStudioSummary();
+    }
+
+    function updatePosterStudioSummary() {
+      const qty = Math.max(1, parseInt(document.getElementById('posterQtyInput')?.value || '1', 10) || 1);
+      const unitPrice = dedicatedPosterSize === 'A3' ? 40000 : 20000;
+      const badge = document.getElementById('posterPreviewBadge');
+      const totalEl = document.getElementById('posterTotalEstimate');
+
+      if (badge) {
+        badge.textContent = `Metal Poster နမူနာ (${dedicatedPosterSize} Size • ${unitPrice.toLocaleString()} MMK)`;
+      }
+      if (totalEl) {
+        totalEl.textContent = `${(unitPrice * qty).toLocaleString()} MMK`;
+      }
+    }
+
+    function clearPosterUpload() {
+      posterUploadedFileName = '';
+      const inputEl = document.getElementById('posterFileInput');
+      const labelEl = document.getElementById('posterFileNameLabel');
+      const imgEl = document.getElementById('uploadedPosterImage');
+      const phEl = document.getElementById('uploadedPosterPlaceholder');
+
+      if (inputEl) inputEl.value = '';
+      if (labelEl) labelEl.textContent = 'ပုံမရွေးရသေးပါ';
+      if (imgEl && phEl) {
+        imgEl.src = '';
+        imgEl.classList.add('hidden');
+        phEl.classList.remove('hidden');
+      }
+      showToast('Metal Poster နမူနာပုံကို ဖျက်ပြီးပါပြီ');
+    }
+
+    function sendPosterConfigToOrder() {
+      const qty = Math.max(1, parseInt(document.getElementById('posterQtyInput')?.value || '1', 10) || 1);
+      const unitPrice = dedicatedPosterSize === 'A3' ? 40000 : 20000;
+      const fileNote = posterUploadedFileName ? ` | ပုံဖိုင်: ${posterUploadedFileName}` : '';
+      const line = `Metal Poster — ${dedicatedPosterSize} Size (${unitPrice.toLocaleString()} MMK), အရေအတွက်: ${qty} ချပ်, ခန့်မှန်း: ${(unitPrice * qty).toLocaleString()} MMK${fileNote}`;
+
+      appendLineToOrderForm(line);
+      showToast(`Metal Poster (${dedicatedPosterSize}) ကို အော်ဒါဖောင်ထဲ ထည့်ပြီးပါပြီ!`, 'success');
+      document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    /* --- Dedicated DTF Sticker Studio Handlers --- */
+    function setDtfPreviewMode(mode) {
+      dtfPreviewMode = mode;
+      const wBtn = document.getElementById('dtfModeWhiteBtn');
+      const bBtn = document.getElementById('dtfModeBlackBtn');
+      const sBtn = document.getElementById('dtfModeSheetBtn');
+      const card = document.getElementById('dtfStickerCard');
+      const stage = document.getElementById('dtfStageBox');
+      const gridOverlay = document.getElementById('dtfSheetGridOverlay');
+      const badge = document.getElementById('dtfPreviewBadge');
+
+      [wBtn, bBtn, sBtn].forEach((btn) => {
+        if (btn) btn.className = 'py-2 px-2.5 rounded-xl text-xs font-semibold bg-[#090d16]/80 text-slate-300 border border-slate-700 transition';
+      });
+
+      if (gridOverlay) gridOverlay.classList.add('hidden');
+
+      if (mode === 'black') {
+        if (bBtn) bBtn.className = 'py-2 px-2.5 rounded-xl text-xs font-bold bg-[#38bdf8] text-[#090d16] transition';
+        if (card) {
+          card.style.backgroundColor = '#090d16';
+          card.style.borderColor = '#38bdf8';
+        }
+        if (stage) stage.style.backgroundColor = '#05080f';
+        if (badge) badge.textContent = 'DTF Sticker နမူနာ (Black Preview)';
+      } else if (mode === 'sheet') {
+        if (sBtn) sBtn.className = 'py-2 px-2.5 rounded-xl text-xs font-bold bg-[#38bdf8] text-[#090d16] transition';
+        if (card) {
+          card.style.backgroundColor = '#f8fafc';
+          card.style.borderColor = '#38bdf8';
+        }
+        if (stage) stage.style.backgroundColor = '#0f172a';
+        if (gridOverlay) gridOverlay.classList.remove('hidden');
+        if (badge) badge.textContent = 'DTF Sticker နမူနာ (Sheet Preview)';
+      } else {
+        if (wBtn) wBtn.className = 'py-2 px-2.5 rounded-xl text-xs font-bold bg-[#38bdf8] text-[#090d16] transition';
+        if (card) {
+          card.style.backgroundColor = '#ffffff';
+          card.style.borderColor = 'rgba(56, 189, 248, 0.7)';
+        }
+        if (stage) stage.style.backgroundColor = '#111827';
+        if (badge) badge.textContent = 'DTF Sticker နမူနာ (White Backing)';
+      }
+    }
+
+    function updateDtfScale() {
+      const scaleVal = parseInt(document.getElementById('dtfScaleInput')?.value || '100', 10);
+      const label = document.getElementById('dtfScaleLabel');
+      if (label) label.textContent = `${scaleVal}%`;
+      const imgEl = document.getElementById('uploadedDtfImage');
+      if (imgEl) {
+        imgEl.style.transform = `scale(${(scaleVal / 100).toFixed(2)})`;
+      }
+    }
+
+    function clearDtfStickerUpload() {
+      dtfUploadedFileName = '';
+      const inputEl = document.getElementById('dtfFileInput');
+      const labelEl = document.getElementById('dtfFileNameLabel');
+      const imgEl = document.getElementById('uploadedDtfImage');
+      const phEl = document.getElementById('uploadedDtfPlaceholder');
+      const scaleInput = document.getElementById('dtfScaleInput');
+
+      if (inputEl) inputEl.value = '';
+      if (labelEl) labelEl.textContent = 'ပုံမရွေးရသေးပါ';
+      if (scaleInput) scaleInput.value = '100';
+      updateDtfScale();
+
+      if (imgEl && phEl) {
+        imgEl.src = '';
+        imgEl.classList.add('hidden');
+        phEl.classList.remove('hidden');
+      }
+      showToast('DTF Sticker နမူနာပုံကို ဖျက်ပြီးပါပြီ');
+    }
+
+    function updateDtfSummary() {
+      // Keeps quantity ready for order summary
+      Math.max(1, parseInt(document.getElementById('dtfQtyInput')?.value || '1', 10) || 1);
+    }
+
+    function sendDtfConfigToOrder() {
+      const qty = Math.max(1, parseInt(document.getElementById('dtfQtyInput')?.value || '1', 10) || 1);
+      const note = (document.getElementById('dtfSizeNoteInput')?.value || '').trim();
+      const modeLabel = dtfPreviewMode === 'black' ? 'Black Preview' : dtfPreviewMode === 'sheet' ? 'Sheet Preview' : 'White Backing';
+      const noteText = note ? ` (${note})` : '';
+      const fileNote = dtfUploadedFileName ? ` | ပုံဖိုင်: ${dtfUploadedFileName}` : '';
+      const line = `DTF Sticker — ${modeLabel}${noteText}, အရေအတွက်: ${qty}${fileNote}`;
+
+      appendLineToOrderForm(line);
+      showToast('DTF Sticker အချက်အလက်ကို အော်ဒါဖောင်ထဲ ထည့်ပြီးပါပြီ!', 'success');
+      document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function appendLineToOrderForm(line) {
+      const msgField = document.getElementById('contactMessage');
+      if (!msgField) return;
+      msgField.value = msgField.value.trim()
+        ? `${msgField.value.trim()}\n+ ${line}`
+        : `အော်ဒါမှာယူမှု: ${line}`;
+    }
+
+    /**
+     * =========================================================================
+     * 8. CATALOG TABS & QUICK-ORDER MODAL
+     * =========================================================================
+     */
+    function switchCatalogTab(tabName) {
+      document.querySelectorAll('.catalog-tab').forEach((btn) => {
+        const isSelected = btn.getAttribute('data-tab') === tabName;
+        btn.setAttribute('aria-selected', String(isSelected));
+        btn.className = isSelected
+          ? 'catalog-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[#38bdf8] text-[#090d16] shadow transition-all'
+          : 'catalog-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition-all';
+      });
+
+      const container = document.getElementById('catalogTabContent');
+      if (!container) return;
+
+      const items =
+        tabName === 'all'
+          ? catalogProducts
+          : catalogProducts.filter((item) => item.category === tabName);
+
+      container.innerHTML = `
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          ${items
+            .map(
+              (item) => `
+            <article class="glass-card rounded-3xl p-6 flex flex-col justify-between space-y-5">
+              <div class="space-y-4">
+                <div id="cardMedia_${escapeHtml(item.id)}" class="h-44 rounded-2xl bg-gradient-to-br from-[#38bdf8]/18 via-[#111827] to-[#0ea5e9]/12 border border-slate-700/60 p-4 flex flex-col justify-between relative overflow-hidden">
+                  <img id="cardImg_${escapeHtml(item.id)}" src="${escapeHtml(item.photoUrl)}" alt="${escapeHtml(item.title)}" onerror="this.classList.add('hidden')" class="${item.photoUrl ? '' : 'hidden'} absolute inset-0 w-full h-full object-cover" />
+                  <div class="relative z-10 flex items-center justify-between gap-2">
+                    <span class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-[#090d16]/85 text-[#38bdf8] border border-[#38bdf8]/30">
+                      ${escapeHtml(item.tag)}
+                    </span>
+                    <span class="px-2.5 py-1 rounded-lg text-xs font-mono-code font-bold bg-[#090d16]/85 text-white border border-white/10">
+                      ${escapeHtml(item.price)}
+                    </span>
+                  </div>
+                  <div class="relative z-10 flex items-end justify-between gap-2 bg-[#090d16]/80 backdrop-blur-sm rounded-xl px-3 py-2 border border-white/5">
+                    <div class="text-sm font-bold text-white leading-snug">${escapeHtml(item.title)}</div>
+                    <label class="cursor-pointer px-2 py-1 rounded-lg bg-[#38bdf8]/25 hover:bg-[#38bdf8]/40 text-[#38bdf8] text-[11px] font-semibold shrink-0 transition" title="ထုတ်ကုန်ဓာတ်ပုံ ထည့်ရန်">
+                      + ပုံထည့်ရန်
+                      <input type="file" accept="image/*" onchange="uploadCatalogCardPhoto(event, '${escapeHtml(item.id)}')" class="hidden" />
+                    </label>
+                  </div>
+                </div>
+                <p class="text-sm text-slate-300 leading-relaxed">${escapeHtml(item.summary)}</p>
+              </div>
+
+              <div class="space-y-3">
+                <div class="flex flex-wrap gap-1.5">
+                  ${item.colors
+                    .map(
+                      (col) =>
+                        `<span class="px-2.5 py-0.5 rounded-lg text-[11px] bg-[#090d16]/85 text-slate-200 border border-slate-700/70">${escapeHtml(col)}</span>`
+                    )
+                    .join('')}
+                </div>
+                <button type="button" onclick="openProjectModal('${escapeHtml(item.id)}')" class="w-full py-2.5 px-4 rounded-xl bg-white/5 hover:bg-[#38bdf8]/20 border border-slate-700 hover:border-[#38bdf8]/45 text-xs sm:text-sm font-semibold text-white flex items-center justify-center gap-2 transition">
+                  <span>ရွေးချယ်ပြီး အော်ဒါထည့်မည်</span>
+                  <svg class="w-4 h-4 text-[#38bdf8]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                  </svg>
+                </button>
+              </div>
+            </article>
+          `
+            )
+            .join('')}
+        </div>
+      `;
+    }
+
+    function uploadCatalogCardPhoto(event, itemId) {
+      try {
+        const file = event.target.files && event.target.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          const dataUrl = e.target && e.target.result;
+          if (!dataUrl) return;
+
+          const found = catalogProducts.find((it) => it.id === itemId);
+          if (found) found.photoUrl = dataUrl;
+
+          const imgEl = document.getElementById(`cardImg_${itemId}`);
+          if (imgEl) {
+            imgEl.src = dataUrl;
+            imgEl.classList.remove('hidden');
+          }
+          showToast('ထုတ်ကုန်ဓာတ်ပုံ ထည့်သွင်းပြီးပါပြီ!', 'success');
+        };
+        reader.readAsDataURL(file);
+      } catch (err) {
+        console.error('Catalog photo upload error:', err);
+      }
+    }
+
+    function openProjectModal(itemId) {
+      const item = catalogProducts.find((p) => p.id === itemId);
+      const modal = document.getElementById('projectModal');
+      if (!item || !modal) return;
+
+      selectedModalItem = item;
+      selectedSize = item.sizes.includes('L') ? 'L' : item.sizes[0] || 'M';
+      selectedColor = item.colors[0] || 'White (အဖြူ)';
+
+      document.getElementById('modalProjectCategory').textContent = item.tag;
+      document.getElementById('modalProjectTitle').textContent = item.title;
+      document.getElementById('modalProjectPrice').textContent = item.price;
+      document.getElementById('modalProjectCodeBadge').textContent =
+        item.category === 'tshirts' ? '၁၀ ထည်+ လက်ကားဈေး' : item.category === 'metalposters' ? 'A4 / A3 Metal Poster' : 'DTF Sticker';
+      document.getElementById('modalProjectDescription').textContent = item.description;
+
+      const modalQty = document.getElementById('modalQtyInput');
+      if (modalQty) modalQty.value = '1';
+      updateModalWholesaleState();
+
+      const photoEl = document.getElementById('modalProductPhoto');
+      if (photoEl) {
+        if (item.photoUrl) {
+          photoEl.src = item.photoUrl;
+          photoEl.alt = item.title;
+          photoEl.classList.remove('hidden');
+        } else {
+          photoEl.classList.add('hidden');
+        }
+      }
+
+      renderModalSelectors();
+
+      const highlightsList = document.getElementById('modalProjectHighlights');
+      highlightsList.innerHTML = item.highlights
+        .map((h) => `<li>${escapeHtml(h)}</li>`)
+        .join('');
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function updateModalWholesaleState() {
+      const qtyVal = Math.max(1, parseInt(document.getElementById('modalQtyInput')?.value || '1', 10) || 1);
+      const badge = document.getElementById('modalWholesaleBadge');
+      const priceEl = document.getElementById('modalProjectPrice');
+      if (!selectedModalItem) return;
+
+      if (selectedModalItem.category === 'tshirts') {
+        const gsm = selectedModalItem.id === 'tee-gsm-240' ? 240 : 180;
+        const pricing = getTeeTieredPrice(gsm, qtyVal);
+        if (priceEl) {
+          priceEl.textContent = `${pricing.unitPrice.toLocaleString()} MMK / ထည်`;
+        }
+        if (badge) {
+          if (qtyVal >= 10) {
+            badge.textContent = `${pricing.tierLabel} (${pricing.unitPrice.toLocaleString()} MMK/ထည်)`;
+            badge.classList.remove('hidden');
+          } else {
+            badge.classList.add('hidden');
+          }
+        }
+      } else {
+        if (priceEl) priceEl.textContent = selectedModalItem.price;
+        if (badge) badge.classList.add('hidden');
+      }
+    }
+
+    function renderModalSelectors() {
+      if (!selectedModalItem) return;
+
+      const sizeContainer = document.getElementById('modalSizeOptions');
+      const colorContainer = document.getElementById('modalColorOptions');
+
+      if (sizeContainer) {
+        sizeContainer.innerHTML = selectedModalItem.sizes
+          .map((sz) => {
+            const active = sz === selectedSize;
+            return `
+              <button type="button" onclick="pickModalSize('${escapeHtml(sz)}')" class="px-3.5 py-1.5 rounded-xl text-xs font-mono-code font-semibold border transition ${
+                active
+                  ? 'bg-[#38bdf8] text-[#090d16] border-[#38bdf8]'
+                  : 'bg-[#090d16]/80 text-slate-300 border-slate-700 hover:border-slate-500'
+              }">${escapeHtml(sz)}</button>
+            `;
+          })
+          .join('');
+      }
+
+      if (colorContainer) {
+        colorContainer.innerHTML = selectedModalItem.colors
+          .map((col) => {
+            const active = col === selectedColor;
+            return `
+              <button type="button" onclick="pickModalColor('${escapeHtml(col)}')" class="px-3.5 py-1.5 rounded-xl text-xs font-medium border transition ${
+                active
+                  ? 'bg-[#38bdf8]/20 text-white border-[#38bdf8]'
+                  : 'bg-[#090d16]/80 text-slate-300 border-slate-700 hover:border-slate-500'
+              }">${escapeHtml(col)}</button>
+    function getOrderFormPricing() {
+      const productKey = document.getElementById('contactProduct')?.value || 'tee-180-white';
+      const qty = Math.max(1, parseInt(document.getElementById('contactQty')?.value || '1', 10) || 1);
+
+      const map = {
+        'tee-180-white': { label: 'T-Shirt White (GSM 180)', type: 'tee', gsm: 180 },
+        'tee-180-black': { label: 'T-Shirt Black (GSM 180)', type: 'tee', gsm: 180 },
+        'tee-240-white': { label: 'T-Shirt White (GSM 240)', type: 'tee', gsm: 240 },
+        'tee-240-black': { label: 'T-Shirt Black (GSM 240)', type: 'tee', gsm: 240 },
+        'poster-a4': { label: 'Metal Poster (A4)', type: 'poster', unitPrice: 20000 },
+        'poster-a3': { label: 'Metal Poster (A3)', type: 'poster', unitPrice: 40000 },
+        'dtf-sticker': { label: 'DTF Sticker (Custom Print)', type: 'dtf', unitPrice: 0 }
+      };
+
+      const item = map[productKey] || map['tee-180-white'];
+      if (item.type === 'tee') {
+        const tiered = getTeeTieredPrice(item.gsm, qty);
+        return {
+          productLabel: item.label,
+          qty,
+          unitPrice: tiered.unitPrice,
+          totalPrice: tiered.unitPrice * qty,
+          tierLabel: tiered.tierLabel
+        };
+      }
+      if (item.type === 'poster') {
+        return {
+          productLabel: item.label,
+          qty,
+          unitPrice: item.unitPrice,
+          totalPrice: item.unitPrice * qty,
+          tierLabel: 'Fixed Price'
+        };
+      }
+      return {
+        productLabel: item.label,
+        qty,
+        unitPrice: 0,
+        totalPrice: 0,
+        tierLabel: 'ဆိုင်နှင့် ဈေးညှိနှိုင်း'
+      };
+    }
+
+    function updateOrderFormEstimate() {
+      const estEl = document.getElementById('orderFormEstimateText');
+      const badgeEl = document.getElementById('orderFormTierBadge');
+      const p = getOrderFormPricing();
+      if (estEl) {
+        estEl.textContent = p.unitPrice > 0
+          ? `${p.totalPrice.toLocaleString()} MMK (${p.qty} × ${p.unitPrice.toLocaleString()})`
+          : 'ဆိုင်နှင့် ဈေးညှိနှိုင်း (Custom Size)';
+      }
+      if (badgeEl) {
+        badgeEl.textContent = p.tierLabel;
+      }
+    }
+
+    function handleContactSubmit(event) {
+      event.preventDefault();
+      try {
+        const nameInput = document.getElementById('contactName');
+        const emailInput = document.getElementById('contactEmail');
+        const addressInput = document.getElementById('contactAddress');
+        const msgInput = document.getElementById('contactMessage');
+
+        const name = nameInput ? nameInput.value.trim() : '';
+        const contact = emailInput ? emailInput.value.trim() : '';
+        const address = addressInput ? addressInput.value.trim() : '';
+        const details = msgInput ? msgInput.value.trim() : '';
+
+        if (!name || !contact || !details) {
+          showToast('အချက်အလက် အားလုံး ပြည့်စုံစွာ ဖြည့်သွင်းပေးပါ။');
+          return;
+        }
+
+        const pricing = getOrderFormPricing();
+        const priceSummaryLine = pricing.unitPrice > 0
+          ? `${pricing.unitPrice.toLocaleString()} MMK × ${pricing.qty} = ${pricing.totalPrice.toLocaleString()} MMK (${pricing.tierLabel})`
+          : `ဆိုင်နှင့် ဈေးညှိနှိုင်း (Qty: ${pricing.qty})`;
+
+        const uploadedFiles = [
+          studioUploadedFileName ? `T-Shirt: ${studioUploadedFileName}` : '',
+          posterUploadedFileName ? `Metal Poster: ${posterUploadedFileName}` : '',
+          dtfUploadedFileName ? `DTF Sticker: ${dtfUploadedFileName}` : ''
+        ].filter(Boolean);
+
+        const summaryText = [
+          `=== TeeLab Order Summary (Magway) ===`,
+          `အမည် (Name): ${name}`,
+          `ဖုန်း/ဆက်သွယ်ရန် (Phone): ${contact}`,
+          `လိပ်စာ (Address): ${address || 'Magway မြို့ / မသတ်မှတ်ရသေး'}`,
+          `ပစ္စည်း (Product): ${pricing.productLabel}`,
+          `အရေအတွက် (Qty): ${pricing.qty}`,
+          `ကျသင့်ငွေ (Price): ${priceSummaryLine}`,
+          `အော်ဒါအသေးစိတ် / မှတ်ချက် (Notes):\n${details}`,
+          uploadedFiles.length ? `တင်ထားသော ပုံဖိုင်များ: ${uploadedFiles.join(' | ')}` : `တင်ထားသော ပုံဖိုင်များ: -`,
+          `ဆိုင်လိပ်စာ: Magway မြို့ | Telegram: @TeeLabMagway | Phone: 09941639162`
+        ].join('\n');
+
+        latestOrderText = summaryText;
+        submittedOrders.unshift({
+          id: Date.now(),
+          name,
+          contact,
+          summaryText,
+          time: new Date().toLocaleString()
+        });
+
+        saveOrdersToStorage();
+        renderOrderLog();
+        copyLatestOrderSummary(true);
+
+        const telegramUrl = `https://t.me/TeeLabMagway?text=${encodeURIComponent(summaryText)}`;
+        const bannerBtn = document.getElementById('bannerTelegramOrderBtn');
+        const bannerBox = document.getElementById('orderSuccessBanner');
+        if (bannerBtn) bannerBtn.href = telegramUrl;
+        if (bannerBox) bannerBox.classList.remove('hidden');
+
+        // Method A: Automatically open @TeeLabMagway Telegram chat with pre-filled order text
+        window.open(telegramUrl, '_blank', 'noopener,noreferrer');
+
+        event.target.reset();
+        updateOrderFormEstimate();
+        showToast(`${name} ၏ အော်ဒါကို သိမ်းပြီး @TeeLabMagway Telegram ဖွင့်ပေးလိုက်ပါပြီ!`, 'success');
+      } catch (err) {
+        console.error('Contact form error:', err);
+        showToast('အော်ဒါတင်ရာတွင် အဆင်မပြေပါ။');
+      }
+    }
+
+    function renderOrderLog() {
+      const box = document.getElementById('latestOrderSummaryBox');
+      const historyList = document.getElementById('submittedOrderHistoryList');
+      const tgBtn = document.getElementById('sendTelegramOrderBtn');
+
+      if (box && latestOrderText) {
+        box.textContent = latestOrderText;
+      }
+
+      if (tgBtn) {
+        const encoded = latestOrderText ? `?text=${encodeURIComponent(latestOrderText)}` : '';
+        tgBtn.href = `https://t.me/TeeLabMagway${encoded}`;
+      }
+
+      if (historyList) {
+        historyList.innerHTML = submittedOrders
+          .slice(1)
+          .map(
+            (ord) => `
+            <div class="rounded-xl bg-[#090d16]/70 border border-slate-800/80 px-3 py-2 flex items-center justify-between text-xs text-slate-300">
+              <span class="truncate"><strong>${escapeHtml(ord.name)}</strong> (${escapeHtml(ord.contact)})</span>
+              <span class="text-[11px] text-slate-500 shrink-0">${escapeHtml(ord.time)}</span>
+            </div>
+          `
+          )
+          .join('');
+      }
+    }
+
+    function copyLatestOrderSummary(silent = false) {
+      const textToCopy = latestOrderText || document.getElementById('contactMessage')?.value.trim() || '';
+      if (!textToCopy) {
+        if (!silent) showToast('ကူးယူရန် အော်ဒါအချက်အလက် မရှိသေးပါ။');
+        return;
+      }
+
+      try {
+        const tempArea = document.createElement('textarea');
+        tempArea.value = textToCopy;
+        tempArea.setAttribute('readonly', '');
+        tempArea.style.position = 'fixed';
+        tempArea.style.opacity = '0';
+        document.body.appendChild(tempArea);
+        tempArea.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempArea);
+        if (!silent) {
+          showToast('Order Summary ကို Clipboard ထဲ ကူးယူပြီးပါပြီ!', 'success');
+        }
+      } catch (err) {
+        console.error('Copy failed:', err);
+        if (!silent) showToast('ကူးယူရာတွင် အဆင်မပြေပါ။');
+      }
+    }
+
+    function renderOrderLog() {
+      const box = document.getElementById('latestOrderSummaryBox');
+      const historyList = document.getElementById('submittedOrderHistoryList');
+
+      if (box && latestOrderText) {
+        box.textContent = latestOrderText;
+      }
+
+      if (historyList) {
+        historyList.innerHTML = submittedOrders
+          .slice(1)
+          .map(
+            (ord) => `
+            <div class="rounded-xl bg-[#090d16]/70 border border-slate-800/80 px-3 py-2 flex items-center justify-between text-xs text-slate-300">
+              <span class="truncate"><strong>${escapeHtml(ord.name)}</strong> (${escapeHtml(ord.contact)})</span>
+              <span class="text-[11px] text-slate-500 shrink-0">${escapeHtml(ord.time)}</span>
+            </div>
+          `
+          )
+          .join('');
+      }
+    }
+
+    function copyLatestOrderSummary() {
+      const textToCopy = latestOrderText || document.getElementById('contactMessage')?.value.trim() || '';
+      if (!textToCopy) {
+        showToast('ကူးယူရန် အော်ဒါအချက်အလက် မရှိသေးပါ။');
+        return;
+      }
+
+      try {
+        const tempArea = document.createElement('textarea');
+        tempArea.value = textToCopy;
+        tempArea.setAttribute('readonly', '');
+        tempArea.style.position = 'fixed';
+        tempArea.style.opacity = '0';
+        document.body.appendChild(tempArea);
+        tempArea.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempArea);
+        showToast('Order Summary ကို Clipboard ထဲ ကူးယူပြီးပါပြီ!', 'success');
+      } catch (err) {
+        console.error('Copy failed:', err);
+        showToast('ကူးယူရာတွင် အဆင်မပြေပါ။');
+      }
+    }
+
+    function renderComments() {
+      const list = document.getElementById('commentsList');
+      const badge = document.getElementById('commentCountBadge');
+      if (!list) return;
+
+      if (badge) {
+        badge.textContent = `မှတ်ချက် ${comments.length} ခု`;
+      }
+
+      list.innerHTML = comments
+        .map(
+          (c) => `
+          <div class="rounded-2xl bg-[#090d16]/80 border border-slate-800/90 p-4 space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="text-sm font-semibold text-white">${escapeHtml(c.author)}</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] bg-[#38bdf8]/15 text-[#38bdf8] border border-[#38bdf8]/30">
+                  ${escapeHtml(c.vibe)}
+                </span>
+              </div>
+              <span class="text-[11px] text-slate-500">${escapeHtml(c.time)}</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${escapeHtml(c.text)}</p>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    function handleCommentSubmit(event) {
+      event.preventDefault();
+      try {
+        const authorEl = document.getElementById('commentAuthor');
+        const vibeEl = document.getElementById('commentVibe');
+        const textEl = document.getElementById('commentText');
+
+        const author = authorEl ? authorEl.value.trim() : '';
+        const vibe = vibeEl ? vibeEl.value : '5★ ပုံနှိပ်အရည်အသွေးကောင်း';
+        const text = textEl ? textEl.value.trim() : '';
+
+        if (!author || !text) {
+          showToast('အမည်နှင့် မှတ်ချက်ကို ဖြည့်သွင်းပေးပါ။');
+          return;
+        }
+
+        comments.unshift({
+          id: Date.now(),
+          author,
+          vibe,
+          text,
+          time: 'ယခုလေးတင်'
+        });
+
+        event.target.reset();
+        renderComments();
+        showToast('သုံးသပ်ချက်ကို တင်ပြီးပါပြီ!', 'success');
+      } catch (err) {
+        console.error('Comment review error:', err);
+        showToast('မှတ်ချက်တင်၍ မရပါ။');
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 10. SCROLL SPY FOR FLOATING PILL NAVIGATION & INITIALIZATION
+     * =========================================================================
+     */
+    function initScrollSpy() {
+      const sections = ['home', 'studio', 'mockupStudio', 'catalog', 'contact']
+        .map((id) => document.getElementById(id))
+        .filter(Boolean);
+      const navLinks = document.querySelectorAll('.nav-link');
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const activeId = entry.target.id;
+              navLinks.forEach((link) => {
+                const isMatch = link.getAttribute('data-nav') === activeId;
+                link.className = isMatch
+                  ? 'nav-link px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-white bg-[#38bdf8]/25 border border-[#38bdf8]/45 whitespace-nowrap transition-all'
+                  : 'nav-link px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-slate-300 hover:text-white hover:bg-white/5 border border-transparent whitespace-nowrap transition-all';
+              });
+            }
+          });
+        },
+        { rootMargin: '-35% 0px -50% 0px', threshold: 0.05 }
+      );
+
+      sections.forEach((sec) => observer.observe(sec));
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeProjectModal();
+        dismissIntroOverlay();
+      }
+    });
+
+    document.getElementById('projectModal')?.addEventListener('click', (e) => {
+      if (e.target.id === 'projectModal') closeProjectModal();
+    });
+
+    document.getElementById('introOverlay')?.addEventListener('click', (e) => {
+      if (e.target.id === 'introOverlay') dismissIntroOverlay();
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const yearEl = document.getElementById('footerYear');
+      if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+      initStarfield();
+      init3DCardTilt();
+      initDragAndDropUpload();
+      updateTeeStudioSummary();
+      updatePosterStudioSummary();
+      updateDtfSummary();
+      updateOrderFormEstimate();
+      switchCatalogTab('all');
+      renderComments();
+      loadSavedOrders();
+      initScrollSpy();
+    });
+  </script>
+</body>
+</html>
